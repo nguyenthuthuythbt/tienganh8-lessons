@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LQD - 1st Semester Test – Grade 8</title>
+  <style>
+    :root {
+      /* Stained-Glass Emerald Teal, Burnt Amber & Lime Sail Palette from Reference Image */
+      --bg-studio: #041816;
+      --bg-panel: #082925;
+      --bg-card: #0e3b35;
+      --bg-elevated: #154d45;
+      --border-subtle: #1f6359;
+      --border-amber: #f59e0b;
+      --text-primary: #fefce8;
+      --text-secondary: #fde68a;
+      --accent-amber: #f59e0b;
+      --accent-orange: #ea580c;
+      --accent-gold: #fde047;
+      --accent-lime: #bef264;
+      --accent-emerald: #10b981;
+      --accent-rose: #f43f5e;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-studio: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-studio);
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 16%, #fde047 65%, transparent 100%),
+        radial-gradient(2px 2px at 36% 9%, #bef264 60%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 66% 15%, #fde047 65%, transparent 100%),
+        radial-gradient(2px 2px at 84% 22%, #f59e0b 60%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 24% 76%, #bef264 60%, transparent 100%),
+        radial-gradient(2px 2px at 76% 84%, #fefce8 60%, transparent 100%),
+        radial-gradient(circle at 50% 0%, #0d4039 0%, #041816 78%);
+      color: var(--text-primary);
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom thick high-contrast scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #041816;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #f59e0b, #ea580c);
+      border-radius: 8px;
+      border: 2px solid #041816;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bef264;
+    }
+
+    /* Top Header Studio Bar */
+    .studio-header {
+      background: linear-gradient(90deg, #031210 0%, #0b3631 50%, #031210 100%);
+      border-bottom: 2px solid #d97706;
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 24px rgba(245, 158, 11, 0.2);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #bef264, #f59e0b, #ea580c);
+      color: #041816;
+      font-weight: 900;
+      font-size: 1.25rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+    }
+
+    .brand-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #fde047;
+    }
+
+    .brand-sub {
+      font-size: 1rem;
+      color: #bef264;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-studio {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn-studio:hover {
+      background: var(--bg-elevated);
+      border-color: var(--accent-amber);
+      transform: translateY(-1px);
+    }
+
+    .btn-studio:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary-amber {
+      background: linear-gradient(135deg, #bef264, #f59e0b, #ea580c);
+      color: #041816;
+      border-color: #fef08a;
+      font-weight: 900;
+    }
+
+    .btn-primary-amber:hover {
+      background: linear-gradient(135deg, #d9f99d, #fbbf24, #f97316);
+      border-color: #ffffff;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #041816;
+      border-color: #bef264;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 10px 24px;
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.45);
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+    }
+
+    /* Welcome / Cover Overlay inside Studio */
+    .start-screen {
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .start-card {
+      max-width: 920px;
+      width: 100%;
+      background: linear-gradient(180deg, #0a332e 0%, #041a17 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(190, 242, 100, 0.14);
+      text-align: center;
+    }
+
+    .start-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #bef264, #fde047, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .start-subtitle {
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      color: #fde68a;
+      margin-bottom: 28px;
+      font-weight: 600;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .rule-item {
+      background: var(--bg-card);
+      border: 1px solid #267367;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .rule-item h3 {
+      color: #bef264;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .rule-item p {
+      color: #fefce8;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .btn-start-huge {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      padding: 18px 46px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #bef264, #f59e0b, #ea580c);
+      color: #041816;
+      font-weight: 900;
+      border: 3px solid #fef08a;
+      cursor: pointer;
+      box-shadow: 0 10px 32px rgba(245, 158, 11, 0.5);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-start-huge:hover {
+      transform: scale(1.03);
+    }
+    /* Stage / 40-Question Navigator Bar inside Left Column */
+    .navigator-panel {
+      background: #051f1c;
+      border: 2px solid #1f6359;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: #fde68a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+      border-color: #fef08a;
+      color: #041816;
+      font-weight: 900;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .q-palette {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .q-palette {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .q-pill {
+      min-height: 42px;
+      border-radius: 9px;
+      border: 2px solid #1f6359;
+      background: #092c27;
+      color: #fefce8;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .q-pill:hover {
+      transform: translateY(-2px);
+      border-color: #bef264;
+    }
+
+    .q-pill.answered {
+      background: #134e46;
+      border-color: #f59e0b;
+      color: #fde047;
+    }
+
+    .q-pill.current {
+      outline: 3px solid #bef264;
+      outline-offset: 1px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fef08a;
+      color: #041816;
+    }
+
+    /* Strict 2-Column Layout: Left Stage & Reading | Right Navigator & Question */
+    .workspace-container {
+      display: none;
+      width: 100%;
+      padding: 8px 16px 24px;
+    }
+
+    .split-stage {
+      display: grid;
+      grid-template-columns: minmax(280px, 42%) minmax(340px, 58%);
+      gap: 16px;
+      align-items: start;
+      width: 100%;
+      margin-top: 0;
+    }
+
+    @media (max-width: 640px) {
+      .split-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .right-column-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Stage / 40-Question Navigator Bar inside Right Column */
+    .navigator-panel {
+      background: var(--bg-panel);
+      border: 2px solid #2b446e;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stage-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-subtle);
+      color: #fde68a;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .stage-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fde047;
+      color: #05080f;
+      font-weight: 900;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .q-palette {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .q-palette {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .q-pill {
+      min-height: 42px;
+      border-radius: 9px;
+      border: 2px solid #2b446e;
+      background: #0f1c30;
+      color: #fffbeb;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+
+    .q-pill:hover {
+      transform: translateY(-2px);
+      border-color: #fbbf24;
+    }
+
+    .q-pill.answered {
+      background: #1d3b66;
+      border-color: #f59e0b;
+      color: #fde047;
+    }
+
+    .q-pill.current {
+      outline: 3px solid #fde047;
+      outline-offset: 1px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border-color: #fef08a;
+      color: #05080f;
+    }
+
+    .q-pill.unanswered-alert {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.28);
+      animation: pulseWarn 1.2s infinite;
+    }
+
+    .q-pill.review-correct {
+      background: #059669 !important;
+      border-color: #6ee7b7 !important;
+      color: #ffffff !important;
+    }
+
+    .q-pill.review-wrong {
+      background: #e11d48 !important;
+      border-color: #fda4af !important;
+      color: #ffffff !important;
+    }
+
+    .q-pill .flag-star {
+      position: absolute;
+      top: -6px;
+      right: -3px;
+      font-size: 0.85rem;
+      color: #fde047;
+      text-shadow: 0 1px 3px #000;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
+      50% { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0); }
+    }
+
+    /* Left Panel: Interactive Picture Reveal Board & Passage */
+    .left-game-panel {
+      background: var(--bg-panel);
+      border: 2px solid #d97706;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-studio);
+      position: sticky;
+      top: 82px;
+      min-width: 0;
+    }
+
+    @media (max-width: 640px) {
+      .left-game-panel {
+        position: static;
+      }
+    }
+
+    .game-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #267367;
+    }
+
+    .status-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #bef264;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #041816;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #d97706;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ea580c, #f59e0b, #bef264);
+      transition: width 0.35s ease;
+    }
+
+    .puzzle-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 250px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      background: #041816;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    }
+
+    .artwork-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tiles-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 2px;
+      padding: 2px;
+      background: rgba(4, 24, 22, 0.15);
+      transition: opacity 0.25s ease;
+    }
+
+    .tiles-overlay.peek-mode {
+      opacity: 0.08;
+    }
+
+    .puzzle-tile {
+      background: linear-gradient(145deg, rgba(14, 59, 53, 0.88), rgba(5, 29, 26, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fde68a;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .puzzle-tile:hover {
+      border-color: #bef264;
+      color: #bef264;
+    }
+
+    .puzzle-tile.active-tile {
+      border: 2px solid #bef264;
+      background: linear-gradient(145deg, #9a3412, #431407);
+      color: #fef08a;
+      transform: scale(0.96);
+    }
+
+    .puzzle-tile.opened {
+      opacity: 0.12;
+      background: transparent;
+      border-color: rgba(190, 242, 100, 0.25);
+      color: transparent;
+    }
+
+    .puzzle-tile.opened:hover {
+      opacity: 0.78;
+      background: rgba(4, 24, 22, 0.82);
+      color: #bef264;
+    }
+
+    .status-label {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #05080f;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #d97706;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ea580c, #f59e0b, #fde047);
+      transition: width 0.35s ease;
+    }
+
+    .puzzle-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 250px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid #f59e0b;
+      background: #05080f;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .artwork-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .tiles-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 2px;
+      padding: 2px;
+      background: rgba(5, 8, 15, 0.15);
+      transition: opacity 0.25s ease;
+    }
+
+    .tiles-overlay.peek-mode {
+      opacity: 0.08;
+    }
+
+    .puzzle-tile {
+      background: linear-gradient(145deg, rgba(19, 33, 56, 0.86), rgba(8, 15, 29, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fde68a;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+    }
+
+    .puzzle-tile:hover {
+      border-color: #fde047;
+      color: #fde047;
+    }
+
+    .puzzle-tile.active-tile {
+      border: 2px solid #fde047;
+      background: linear-gradient(145deg, #9a3412, #431407);
+      color: #fef08a;
+      transform: scale(0.96);
+    }
+
+    .puzzle-tile.opened {
+      opacity: 0.12;
+      background: transparent;
+      border-color: rgba(253, 224, 71, 0.25);
+      color: transparent;
+    }
+
+    .puzzle-tile.opened:hover {
+      opacity: 0.75;
+      background: rgba(5, 8, 15, 0.8);
+      color: #fde047;
+    }
+
+    .puzzle-tile.wrong-tile {
+      border-color: #f43f5e;
+      background: linear-gradient(145deg, rgba(136, 19, 55, 0.88), rgba(76, 5, 25, 0.92));
+      color: #fda4af;
+      animation: shakeTile 0.35s ease;
+    }
+
+    @keyframes shakeTile {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .puzzle-tile.fully-revealed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Left Panel: Smoothly glides up & down with scroll so the whole frame stays aligned */
+    .left-game-panel {
+      background: var(--bg-panel);
+      border: 2px solid #d97706;
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-studio);
+      position: relative;
+      top: 0;
+      margin-top: 0;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      min-width: 0;
+    }
+
+    .navigator-panel {
+      background: #080f1d;
+      border: 2px solid #2b446e;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .picture-follower-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Reading Passage Box (Scrollable, High-Contrast Scrollbar) */
+    .passage-box {
+      background: #06211e;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 18px 22px;
+      max-height: 360px;
+      overflow-y: scroll;
+      font-size: clamp(19px, 1.55vw, 22px);
+      line-height: 1.85;
+      color: #fefce8;
+    }
+
+    .passage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1f6359;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #bef264;
+    }
+
+    /* Blank Badge in Reading Passage & Question */
+    .blank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+      color: #041816;
+      font-weight: 900;
+      font-size: 1.05em;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.5);
+    }
+
+    .blank-badge.inactive-blank {
+      background: #154d45;
+      color: #fde68a;
+      box-shadow: none;
+    }
+
+    .target-keyword {
+      font-weight: 900;
+      color: #bef264;
+      background: rgba(245, 158, 11, 0.28);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border-bottom: 3px solid #bef264;
+    }
+
+    .evidence-highlight {
+      font-weight: 900;
+      color: #041816;
+      background: #bef264;
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-shadow: 0 0 14px rgba(190, 242, 100, 0.75);
+    }
+
+    /* Right Panel: Extra Large Question & 2-Row Answer Grid */
+    .right-question-panel {
+      background: var(--bg-panel);
+      border: 2px solid #1f6359;
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-studio);
+    }
+
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #1f6359;
+    }
+
+    .q-number-tag {
+      background: linear-gradient(135deg, #bef264, #f59e0b);
+      color: #041816;
+      font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+      font-weight: 900;
+      padding: 8px 18px;
+      border-radius: 12px;
+    }
+
+    .q-section-tag {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fdba74;
+    }
+
+    .btn-flag {
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 2px solid #267367;
+      color: #fefce8;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-flag.flagged {
+      background: #7c2d12;
+      border-color: #bef264;
+      color: #fef08a;
+    }
+
+    .q-instruction {
+      font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+      color: #fdba74;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* Large Question Stem */
+    .q-stem-box {
+      background: #051f1c;
+      border: 2px solid #1f6359;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: clamp(20px, 2vw, 28px);
+      font-weight: 800;
+      line-height: 1.5;
+      color: #fefce8;
+    }
+
+    .sign-svg-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0 4px;
+    }
+
+    /* Bold colored underline for pronunciation */
+    u.phonetic-u {
+      text-decoration: underline;
+      text-decoration-color: #f97316;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+      color: #bef264;
+      font-weight: 900;
+      padding: 0 2px;
+    }
+
+    .clue-bold {
+      color: #bef264;
+      font-weight: 900;
+      background: rgba(234, 88, 12, 0.35);
+      padding: 1px 7px;
+      border-radius: 6px;
+      border-bottom: 2px solid #f59e0b;
+    }
+
+    /* 2-Row Answer Grid (2 columns x 2 rows) */
+    .options-grid-2row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .options-grid-2row.vertical-4row {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 720px) {
+      .options-grid-2row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-card {
+      min-height: 68px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 3px solid #2b446e;
+      color: #fffbeb;
+      font-size: clamp(18px, 1.6vw, 24px);
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+      line-height: 1.35;
+    }
+
+    .option-card:hover {
+      background: var(--bg-elevated);
+      border-color: #f59e0b;
+      transform: translateY(-2px);
+    }
+
+    .option-card.selected {
+      background: linear-gradient(135deg, #273e66, #172742);
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.4);
+    }
+
+    .option-card.correct-ans {
+      background: #064e3b !important;
+      border-color: #34d399 !important;
+      color: #ecfdf5 !important;
+    }
+
+    .option-card.wrong-ans {
+      background: #881337 !important;
+      border-color: #fb7185 !important;
+      color: #fff1f2 !important;
+    }
+
+    .opt-letter {
+      min-width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #05080f;
+      border: 2px solid #d97706;
+      color: #fde047;
+      font-weight: 900;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-card.selected .opt-letter {
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #05080f;
+      border-color: #ffffff;
+    }
+
+    /* Review Explanation Box (Shown ONLY after Submit) */
+    .explanation-box {
+      display: none;
+      background: #092420;
+      border: 2px solid #10b981;
+      border-radius: 16px;
+      padding: 18px 22px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: #ecfdf5;
+    }
+
+    .explanation-box.wrong-exp {
+      background: #2b101b;
+      border-color: #f43f5e;
+    }
+
+    .exp-title {
+      font-weight: 900;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+      color: #34d399;
+    }
+
+    .explanation-box.wrong-exp .exp-title {
+      color: #fda4af;
+    }
+
+    /* Bottom Navigation Controls */
+    .q-footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 2px solid #2b446e;
+    }
+
+    .btn-nav-large {
+      min-height: 54px;
+      padding: 12px 26px;
+      border-radius: 14px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid #3b598a;
+      background: var(--bg-card);
+      color: #fffbeb;
+    }
+
+    .btn-nav-large:hover:not(:disabled) {
+      background: var(--bg-elevated);
+      border-color: #fde047;
+    }
+
+    .btn-nav-large:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Custom Modal Dialog (Replaces alert/confirm) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.86);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 3px solid #f59e0b;
+      border-radius: 22px;
+      max-width: 620px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #fde047;
+      margin-bottom: 12px;
+    }
+
+    .modal-body {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #fffbeb;
+      margin-bottom: 24px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* Score Summary Banner in Review Mode */
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #0e3b35 0%, #2b180a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .score-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .score-highlight {
+      color: #bef264;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP STUDIO HEADER -->
+  <header class="studio-header">
+    <div class="brand-box">
+      <div class="brand-badge feed-name"></div>
+      <div>
+        <div class="brand-title">KNOWLEDGE PICTURE REVEAL</div>
+        <div class="brand-sub">Grade <span class="feed-grade"></span> • <span class="feed-name"></span></div>
+      </div>
+    </div>
+
+    <div class="header-actions" id="headerControls" style="display: none;">
+      <button type="button" class="btn-studio" id="btnSoundToggle" title="Toggle Sound Effects">
+        🔊 SFX: ON
+      </button>
+      <button type="button" class="btn-studio" id="btnHome">
+        🏠 HOME
+      </button>
+      <button type="button" class="btn-studio" id="btnRestart">
+        🔄 RESTART
+      </button>
+      <button type="button" class="btn-studio btn-submit" id="btnSubmitTest">
+        ✅ SUBMIT TEST
+      </button>
+    </div>
+  </header>
+
+  <!-- START SCREEN -->
+  <section class="start-screen" id="startScreen">
+    <div class="start-card">
+      <div class="start-title">KNOWLEDGE PICTURE REVEAL • <span class="feed-name"></span></div>
+      <div class="start-subtitle">Complete all <span class="feed-n"></span> questions to unlock the hidden masterpiece!</div>
+
+      <div class="rules-grid">
+        <div class="rule-item">
+          <h3>1. Unlock <span class="feed-n"></span> Puzzle Tiles</h3>
+          <p>Each answered question opens its corresponding tile on the left stage. Choose any stage or question freely.</p>
+        </div>
+        <div class="rule-item">
+          <h3>2. Self-Paced Practice</h3>
+          <p>No countdown timer. Change your answers anytime, flag tricky questions (★), and check all <span class="feed-n"></span> before submitting.</p>
+        </div>
+        <div class="rule-item">
+          <h3>3. Evidence-Based Review</h3>
+          <p>After clicking SUBMIT, see your score, exact evidence highlighted in the reading passages, and detailed explanations.</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn-start-huge" id="btnStartGame">
+        ▶ START PRACTICE (<span class="feed-n"></span> QUESTIONS)
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE (STRICT 2-COLUMN SPLIT) -->
+  <main class="workspace-container" id="workspaceContainer">
+
+    <!-- 2-COLUMN SPLIT: LEFT (TOP 40-Q BAR + BOTTOM PICTURE) | RIGHT (STUDENT WORKSPACE & PASSAGE) -->
+    <section class="split-stage">
+
+      <!-- LEFT COLUMN: TOP 40 QUESTIONS + BOTTOM PICTURE STAGE -->
+      <div class="left-game-panel" id="leftGamePanel">
+        <!-- TOP: STAGES + 40-QUESTION BAR -->
+        <section class="navigator-panel">
+          <div class="nav-top-row">
+            <div class="stage-tabs" id="stageTabs"></div>
+
+            <div class="legend-row">
+              <span><i class="legend-dot" style="background:#f59e0b;"></i>Current</span>
+              <span><i class="legend-dot" style="background:#059669;"></i>Correct</span>
+              <span><i class="legend-dot" style="background:#e11d48;"></i>Wrong</span>
+              <span><i class="legend-dot" style="background:#0f1c30; border:1px solid #2b446e;"></i>Empty</span>
+              <span>★ Flag</span>
+            </div>
+          </div>
+
+          <div class="q-palette" id="questionPalette"></div>
+        </section>
+
+        <!-- BOTTOM: 40-TILE HIDDEN PICTURE STAGE -->
+        <div class="picture-follower-box" id="pictureFollowerBox">
+          <div class="game-status-bar">
+            <span class="status-label" id="tileProgressLabel">🖼️ Tiles Unlocked: 0 / 40</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="btn-studio" id="btnPeekArt" style="min-height:36px; padding:4px 10px; font-size:0.9rem;">👁️ Peek Art</button>
+              <span style="font-weight:700; color:#fbbf24;" id="stageIndicatorText">Stage 1 / 5</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="tileProgressBar"></div>
+          </div>
+
+          <!-- 40-TILE HIDDEN PICTURE STAGE (Starry Night & Golden Clouds Canvas Artwork) -->
+          <div class="puzzle-frame" id="puzzleFrame">
+            <canvas class="artwork-canvas" id="artworkCanvas" width="800" height="600"></canvas>
+
+            <!-- 40 Interactive Tiles Overlay -->
+            <div class="tiles-overlay" id="tilesOverlay"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: SCORE BANNER + READING PASSAGE + STUDENT WORKSPACE -->
+      <div class="right-column-stack">
+
+        <!-- SCORE SUMMARY BANNER (Visible after Submit) -->
+        <div class="score-banner" id="scoreBanner">
+          <div class="score-stats">
+            <span>🎯 Result: <span class="score-highlight" id="scoreCountText">0 / 40</span></span>
+            <span>🏆 Grade (Scale 10): <span class="score-highlight" id="scoreTenText">0.00</span></span>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-studio" id="btnFilterAll">All <span class="feed-n"></span></button>
+            <button type="button" class="btn-studio" id="btnFilterWrong">❌ Incorrect / Blank Only</button>
+          </div>
+        </div>
+
+        <!-- READING PASSAGE (Shown above question card when active) -->
+        <div class="passage-box" id="passageContainer" style="display: none;">
+          <div class="passage-header">
+            <span id="passageTitle">📖 READING PASSAGE</span>
+            <span>Scroll ↕</span>
+          </div>
+          <div id="passageContent"></div>
+        </div>
+
+        <!-- LARGE QUESTION & 2-ROW OPTION GRID (STUDENT WORKSPACE) -->
+        <div class="right-question-panel" id="rightQuestionPanel">
+          <div>
+            <div class="q-meta-bar">
+              <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                <span class="q-number-tag" id="qNumberLabel">Question 1</span>
+                <span class="q-section-tag" id="qSectionLabel">Phonetics</span>
+              </div>
+              <button type="button" class="btn-flag" id="btnFlagQuestion">☆ Flag for Review</button>
+            </div>
+
+            <p class="q-instruction" id="qInstruction" style="margin-top:14px;"></p>
+
+            <div class="q-stem-box" id="qStemBox" style="margin-top:14px;"></div>
+          </div>
+
+          <!-- 2-ROW ANSWER GRID -->
+          <div class="options-grid-2row" id="optionsGrid"></div>
+
+          <!-- EXPLANATION & EVIDENCE (Only visible after Submit) -->
+          <div class="explanation-box" id="explanationBox">
+            <div class="exp-title" id="expTitle"></div>
+            <div id="expBody"></div>
+          </div>
+
+          <!-- PREVIOUS / NEXT QUESTION BUTTONS -->
+          <div class="q-footer-nav">
+            <button type="button" class="btn-nav-large" id="btnPrevQ">⬅ Previous</button>
+            <span style="font-size:1.05rem; font-weight:700; color:#fdba74;" id="keyboardHint">
+              Keys: A–D • Arrows ← / →
+            </span>
+            <button type="button" class="btn-nav-large" id="btnNextQ">Next ➡</button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+  </main>
+
+  <!-- CUSTOM MODAL DIALOG -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitle">Notice</div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script id="game-data" type="application/json">{"meta": {"school": "LQD", "schoolCode": "LQD", "grade": 8, "gradeLabel": "Grade 8", "term": "CKI", "title": "LQD - 1st Semester Test – Grade 8", "totalMinutes": 60, "levels": [{"id": 1, "name": "Level 1: Sounds & Stress", "desc": "Questions 1-4"}, {"id": 2, "name": "Level 2: Vocabulary & Grammar", "desc": "Questions 5-12"}, {"id": 3, "name": "Level 3: Cloze & Sentence Skills", "desc": "Questions 13-28"}, {"id": 4, "name": "Level 4: BOSS – Signs & Reading", "desc": "Questions 29-40", "boss": true}], "lead": "LQD - 1st Semester Test – 40 questions in 60 minutes. Do them in any order, skip and come back!", "pageTitle": "LQD - 1st Semester Test – Grade 8", "subtitle": "LQD - 1st Semester Test • Grade 8", "badge": "LQD - 1ST SEMESTER TEST • GRADE 8", "reportName": "LQD - 1st Semester Test", "revision": false, "shuffleOptions": true}, "questions": [{"level": 1, "tag": "PRONUNCIATION · Question 1", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "group": "Phonetics", "question": "Question 1", "options": ["t<u>ou<\/u>rist", "fav<u>ou<\/u>rite", "col<u>ou<\/u>rful", "enorm<u>ou<\/u>s"], "correct": 0, "explanation": "tourist has /ʊə/; the others have /ə/."}, {"level": 1, "tag": "PRONUNCIATION · Question 2", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.", "group": "Phonetics", "question": "Question 2", "options": ["<u>c<\/u>elebrate", "<u>c<\/u>ommunal", "terra<u>c<\/u>ed", "re<u>c<\/u>ipe"], "correct": 1, "explanation": "communal has /k/; the others have /s/."}, {"level": 1, "tag": "WORD STRESS · Question 3", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "group": "Phonetics", "question": "Question 3", "options": ["bamboo", "livestock", "ethnic", "helpless"], "correct": 0, "explanation": "bamboo is stressed on syllable 2; the others on syllable 1."}, {"level": 1, "tag": "WORD STRESS · Question 4", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.", "group": "Phonetics", "question": "Question 4", "options": ["minority", "population", "traditional", "longevity"], "correct": 1, "explanation": "population is stressed on syllable 3; the others on syllable 2."}, {"level": 2, "tag": "VOCABULARY & GRAMMAR · Question 5", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "group": "Vocabulary & Grammar", "question": "People in some ethnic group live in the mountainous regions and [ ___ ] livestock such as goats, sheep and cows.", "options": ["lift", "increase", "look", "raise"], "correct": 3, "explanation": "raise livestock = keep farm animals."}, {"level": 2, "tag": "VOCABULARY & GRAMMAR · Question 6", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "group": "Vocabulary & Grammar", "question": "The traditional Vietnamese [ ___ ] is a community center where villagers gather for important events.", "options": ["pagoda", "communal house", "terrace", "post"], "correct": 1, "explanation": "communal house = village meeting house."}, {"level": 2, "tag": "VOCABULARY & GRAMMAR · Question 7", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "group": "Vocabulary & Grammar", "question": "The village holds a ceremony to [ ___ ] any bad spirits and welcome good fortune.", "options": ["celebrate", "get on", "chase away", "overlook"], "correct": 2, "explanation": "chase away bad spirits."}, {"level": 2, "tag": "VOCABULARY & GRAMMAR · Question 8", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "group": "Vocabulary & Grammar", "question": "I really love exploring the [ ___ ] of different countries around the world.", "options": ["lives", "experiences", "nations", "lifestyles"], "correct": 3, "explanation": "exploring the lifestyles of different countries."}, {"level": 2, "tag": "VOCABULARY & GRAMMAR · Question 9", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "group": "Vocabulary & Grammar", "question": "Linh and Hoa are talking about the local costumes of an ethnic group when visiting a traditional village in Vietnam. Linh: “What do you think about the traditional dress of the Vietnamese ethnic groups?” Hoa: “ [ ___ ] ”", "options": ["I think it’s very unique and beautiful.", "You shouldn’t wear it.", "No, I don’t care about it.", "It’s none of my business."], "correct": 0, "explanation": "Giving an opinion: I think it's very unique and beautiful."}, {"level": 2, "tag": "VOCABULARY & GRAMMAR · Question 10", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "group": "Vocabulary & Grammar", "question": "[ ___ ] different ethnic groups can you name in Vietnam, and what do you know about their cultural practices?", "options": ["How much", "Where", "How many", "Why"], "correct": 2, "explanation": "How many + plural noun."}, {"level": 2, "tag": "VOCABULARY & GRAMMAR · Question 11", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "group": "Vocabulary & Grammar", "question": "Every year, [ ___ ] students learn about Vietnamese customs and traditions as part of their cultural education.", "options": ["a", "an", "the", "--- (no article)"], "correct": 3, "explanation": "students (plural, general): no article."}, {"level": 2, "tag": "VOCABULARY & GRAMMAR · Question 12", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "group": "Vocabulary & Grammar", "question": "If it [ ___ ] tomorrow, we can go to the countryside and explore the fields, hills, and rivers.", "options": ["don’t rain", "doesn’t rain", "didn’t rain", "not rains"], "correct": 1, "explanation": "Type 1: If it doesn't rain, we can go."}, {"level": 3, "tag": "CLOZE TEST · Question 13", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "group": "Cloze Test", "question": "Question 13", "options": ["celebrates", "will celebrate", "would celebrate", "celebrated"], "correct": 1, "explanation": "Future: Next week, we will celebrate.", "passage": "School Announcement: Tet Festival Celebration\n* Next week, we (13) _____ Tet, the Vietnamese Lunar New Year, at school.\n* There will be a special assembly where students can (14) _____ more about Tet customs and traditions.\n* Students are encouraged to wear traditional clothes (15) _____ this event to make it more festive.\n* Don’t miss this chance to experience (16) _____ beautiful customs of Tet with your friends and teachers!", "highlight": "(13)"}, {"level": 3, "tag": "CLOZE TEST · Question 14", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "group": "Cloze Test", "question": "Question 14", "options": ["learn", "learning", "learned", "learns"], "correct": 0, "explanation": "can + bare verb: learn.", "passage": "School Announcement: Tet Festival Celebration\n* Next week, we (13) _____ Tet, the Vietnamese Lunar New Year, at school.\n* There will be a special assembly where students can (14) _____ more about Tet customs and traditions.\n* Students are encouraged to wear traditional clothes (15) _____ this event to make it more festive.\n* Don’t miss this chance to experience (16) _____ beautiful customs of Tet with your friends and teachers!", "highlight": "(14)"}, {"level": 3, "tag": "CLOZE TEST · Question 15", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "group": "Cloze Test", "question": "Question 15", "options": ["with", "of", "on", "for"], "correct": 3, "explanation": "for this event = on this occasion.", "passage": "School Announcement: Tet Festival Celebration\n* Next week, we (13) _____ Tet, the Vietnamese Lunar New Year, at school.\n* There will be a special assembly where students can (14) _____ more about Tet customs and traditions.\n* Students are encouraged to wear traditional clothes (15) _____ this event to make it more festive.\n* Don’t miss this chance to experience (16) _____ beautiful customs of Tet with your friends and teachers!", "highlight": "(15)"}, {"level": 3, "tag": "CLOZE TEST · Question 16", "instruction": "Read the following announcement and mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 13 to 16.", "group": "Cloze Test", "question": "Question 16", "options": ["a", "an", "the", "– (no article)"], "correct": 2, "explanation": "the beautiful customs of Tet.", "passage": "School Announcement: Tet Festival Celebration\n* Next week, we (13) _____ Tet, the Vietnamese Lunar New Year, at school.\n* There will be a special assembly where students can (14) _____ more about Tet customs and traditions.\n* Students are encouraged to wear traditional clothes (15) _____ this event to make it more festive.\n* Don’t miss this chance to experience (16) _____ beautiful customs of Tet with your friends and teachers!", "highlight": "(16)"}, {"level": 3, "tag": "PARAGRAPH ARRANGEMENT · Question 17", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "group": "Paragraph Arrangement", "question": "Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text. Each ethnic group in Vietnam has its own traditional festivals and celebrations. [ ___ ] a. For example, the Hmong people celebrate the Lunar New Year with traditional songs, dances, and games. b. These festivals are important as they help preserve cultural traditions and connect younger generations to their heritage. c. Other groups, like the Tay and Thai, have different celebrations to mark significant events in the agricultural calendar.", "options": ["a – b – c", "b – a – c", "a – c – b", "c – a – b"], "correct": 2, "explanation": "Order: example (a) → other groups (c) → importance (b).", "passage": "Each ethnic group in Vietnam has its own traditional festivals and celebrations. ____________\na. For example, the Hmong people celebrate the Lunar New Year with traditional songs, dances, and games.\nb. These festivals are important as they help preserve cultural traditions and connect younger generations to their heritage.\nc. Other groups, like the Tay and Thai, have different celebrations to mark significant events in the agricultural calendar."}, {"level": 3, "tag": "PARAGRAPH ARRANGEMENT · Question 18", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.", "group": "Paragraph Arrangement", "question": "Choose the sentence that can end the text (in Question 17) most appropriately.", "options": ["Vietnamese festivals are very lively and colorful.", "Many ethnic groups in Vietnam celebrate unique festivals.", "Every festival in Vietnam includes food, music, and dancing.", "Vietnam’s ethnic groups have adopted many modern customs."], "correct": 1, "explanation": "The ending restates the main idea.", "passage": "Each ethnic group in Vietnam has its own traditional festivals and celebrations. For example, the Hmong people celebrate the Lunar New Year with traditional songs, dances, and games. Other groups, like the Tay and Thai, have different celebrations to mark significant events in the agricultural calendar. These festivals are important as they help preserve cultural traditions and connect younger generations to their heritage."}, {"level": 3, "tag": "CLOZE TEST · Question 19", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "group": "Cloze Test", "question": "Question 19", "options": ["festivals", "things", "events", "meetings"], "correct": 0, "explanation": "performed in spring festivals.", "passage": "Quan ho is a type of Vietnamese folk music, which is often performed in spring (19) _____ in the north of Viet Nam. It was first recorded in the 13th century in Bac Ninh province and officially (20) _____ the Intangible Cultural Heritage by UNESCO in 2009. It is characterised by its meaningful lyrics, folk beauty of music and the way it is performed.\nThe songs are performed as alternating verses (21) _____ two women from one village who sing in harmony, and two men from another village who respond with similar melodies, (22) _____ with different lyrics. Most of the song lyrics centre on topics related to love and sentimental desire of young adults. The women (23) _____ distinctive large round hats and scarves; the men’s costumes include turbans, umbrellas and tunics.\nQuan họ singing is common at rituals, festivals, competitions and informal gatherings, where guests will perform (24) _____ for their hosts before singing farewell.", "highlight": "(19)"}, {"level": 3, "tag": "CLOZE TEST · Question 20", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "group": "Cloze Test", "question": "Question 20", "options": ["recognised as", "given to", "thought as", "seemed like"], "correct": 0, "explanation": "recognised as = officially accepted as.", "passage": "Quan ho is a type of Vietnamese folk music, which is often performed in spring (19) _____ in the north of Viet Nam. It was first recorded in the 13th century in Bac Ninh province and officially (20) _____ the Intangible Cultural Heritage by UNESCO in 2009. It is characterised by its meaningful lyrics, folk beauty of music and the way it is performed.\nThe songs are performed as alternating verses (21) _____ two women from one village who sing in harmony, and two men from another village who respond with similar melodies, (22) _____ with different lyrics. Most of the song lyrics centre on topics related to love and sentimental desire of young adults. The women (23) _____ distinctive large round hats and scarves; the men’s costumes include turbans, umbrellas and tunics.\nQuan họ singing is common at rituals, festivals, competitions and informal gatherings, where guests will perform (24) _____ for their hosts before singing farewell.", "highlight": "(20)"}, {"level": 3, "tag": "CLOZE TEST · Question 21", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "group": "Cloze Test", "question": "Question 21", "options": ["among", "between", "with", "under"], "correct": 1, "explanation": "alternating verses between two groups.", "passage": "Quan ho is a type of Vietnamese folk music, which is often performed in spring (19) _____ in the north of Viet Nam. It was first recorded in the 13th century in Bac Ninh province and officially (20) _____ the Intangible Cultural Heritage by UNESCO in 2009. It is characterised by its meaningful lyrics, folk beauty of music and the way it is performed.\nThe songs are performed as alternating verses (21) _____ two women from one village who sing in harmony, and two men from another village who respond with similar melodies, (22) _____ with different lyrics. Most of the song lyrics centre on topics related to love and sentimental desire of young adults. The women (23) _____ distinctive large round hats and scarves; the men’s costumes include turbans, umbrellas and tunics.\nQuan họ singing is common at rituals, festivals, competitions and informal gatherings, where guests will perform (24) _____ for their hosts before singing farewell.", "highlight": "(21)"}, {"level": 3, "tag": "CLOZE TEST · Question 22", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "group": "Cloze Test", "question": "Question 22", "options": ["or", "although", "but", "nor"], "correct": 2, "explanation": "but shows contrast with 'similar melodies'.", "passage": "Quan ho is a type of Vietnamese folk music, which is often performed in spring (19) _____ in the north of Viet Nam. It was first recorded in the 13th century in Bac Ninh province and officially (20) _____ the Intangible Cultural Heritage by UNESCO in 2009. It is characterised by its meaningful lyrics, folk beauty of music and the way it is performed.\nThe songs are performed as alternating verses (21) _____ two women from one village who sing in harmony, and two men from another village who respond with similar melodies, (22) _____ with different lyrics. Most of the song lyrics centre on topics related to love and sentimental desire of young adults. The women (23) _____ distinctive large round hats and scarves; the men’s costumes include turbans, umbrellas and tunics.\nQuan họ singing is common at rituals, festivals, competitions and informal gatherings, where guests will perform (24) _____ for their hosts before singing farewell.", "highlight": "(22)"}, {"level": 3, "tag": "CLOZE TEST · Question 23", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "group": "Cloze Test", "question": "Question 23", "options": ["traditionally wear", "wears tradition", "traditional wear", "wears traditionally"], "correct": 0, "explanation": "Present simple, plural subject, adverb before verb: traditionally wear.", "passage": "Quan ho is a type of Vietnamese folk music, which is often performed in spring (19) _____ in the north of Viet Nam. It was first recorded in the 13th century in Bac Ninh province and officially (20) _____ the Intangible Cultural Heritage by UNESCO in 2009. It is characterised by its meaningful lyrics, folk beauty of music and the way it is performed.\nThe songs are performed as alternating verses (21) _____ two women from one village who sing in harmony, and two men from another village who respond with similar melodies, (22) _____ with different lyrics. Most of the song lyrics centre on topics related to love and sentimental desire of young adults. The women (23) _____ distinctive large round hats and scarves; the men’s costumes include turbans, umbrellas and tunics.\nQuan họ singing is common at rituals, festivals, competitions and informal gatherings, where guests will perform (24) _____ for their hosts before singing farewell.", "highlight": "(23)"}, {"level": 3, "tag": "CLOZE TEST · Question 24", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 19 to 24.", "group": "Cloze Test", "question": "Question 24", "options": ["a little of verses", "many verses kinds", "of a few verses", "a variety of verses"], "correct": 3, "explanation": "a variety of verses.", "passage": "Quan ho is a type of Vietnamese folk music, which is often performed in spring (19) _____ in the north of Viet Nam. It was first recorded in the 13th century in Bac Ninh province and officially (20) _____ the Intangible Cultural Heritage by UNESCO in 2009. It is characterised by its meaningful lyrics, folk beauty of music and the way it is performed.\nThe songs are performed as alternating verses (21) _____ two women from one village who sing in harmony, and two men from another village who respond with similar melodies, (22) _____ with different lyrics. Most of the song lyrics centre on topics related to love and sentimental desire of young adults. The women (23) _____ distinctive large round hats and scarves; the men’s costumes include turbans, umbrellas and tunics.\nQuan họ singing is common at rituals, festivals, competitions and informal gatherings, where guests will perform (24) _____ for their hosts before singing farewell.", "highlight": "(24)"}, {"level": 3, "tag": "SENTENCE TRANSFORMATION · Question 25", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "group": "Sentence Skills", "question": "Because Ron made too many mistakes, he failed the exam.", "options": ["Ron made too much mistakes that he failed the exam.", "Therefore Ron made too many mistakes, he failed the exam.", "Ron made too many mistakes, so he failed the exam.", "Ron made too much mistakes, but he failed the exam."], "correct": 2, "explanation": "Because → so; too many + plural noun."}, {"level": 3, "tag": "SENTENCE TRANSFORMATION · Question 26", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.", "group": "Sentence Skills", "question": "Some of our classmates came to the festival later than we did.", "options": ["We came to the festival early than some of our classmates did.", "We came to the festival more earlier than some of our classmates did.", "We came to the festival as early as some of our classmates did.", "We came to the festival earlier than some of our classmates did."], "correct": 3, "explanation": "Later ↔ earlier: earlier than."}, {"level": 3, "tag": "SENTENCE BUILDING · Question 27", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "group": "Sentence Skills", "question": "They / keen on / learn / traditions / ethnic groups / vietnam.", "options": ["They are keen on to learn the traditions of ethnic groups in Vietnam.", "They keen on learning traditions of ethnic groups in Vietnam.", "They are keen on learning the traditions of ethnic groups in Vietnam.", "They keen to learn traditions of ethnic groups in Vietnam."], "correct": 2, "explanation": "be keen on + V-ing."}, {"level": 3, "tag": "SENTENCE BUILDING · Question 28", "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.", "group": "Sentence Skills", "question": "website / not have / information / Vietnam / festival /.", "options": ["This website doesn’t have much information about Vietnamese festivals.", "This website doesn’t have many information about Vietnamese festivals.", "This website has few information about Vietnamese festivals.", "This website have enough information about Vietnamese festivals."], "correct": 0, "explanation": "information is uncountable: much."}, {"level": 4, "tag": "SIGNS & NOTICES · Question 29", "instruction": "Read the following sign or notice and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "group": "Signs & Notices", "question": "What does the sign say?", "options": ["Visitors can touch the artifacts carefully.", "Touching the artifacts is allowed only with gloves.", "Artifacts in this room should not be touched.", "Visitors are encouraged to hold the artifacts."], "correct": 2, "explanation": "The sign says: Do not touch the artwork.", "notice": "<img src='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAIIAggDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7AooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACmu20U6qmoOViJoAltZVmuPLJ6DNXvLT0rlvDly0niB4iePKY/wAqh+NXi+48B/DDXfFtpaR3dxp1v5kUMhIVmLBRnHOMmgDr/LT0o8pPSvjHSf2lfjhqenQ39j4D0e4tpl3RyLuAYf8AfdWv+Ghvj3/0TvSPzP8A8XTszdYWs1dQf3H2J5SelHlJ6V8d/wDDQ/x7/wCid6T+bf8AxdH/AA0P8e/+id6T+bf/ABdFmP6pX/kf3M+xPKT0o8pPSvjv/hof49f9E50n82/+Lo/4aI+PQ/5pzpX5t/8AF0rMPqlf+R/cz7E8pPSjyk9K+O/+Gifjz3+HOlf+Pf8AxdH/AA0V8eP+icaV/wCPf/F07MPqlf8Akf3M+xPKT0o8pPSvjsftFfHgf8040r/x7/4uj/hov47/APRONK/Nv/i6LMPqlf8Akf3M+xPKT0o8pPSvjv8A4aL+O/8A0TfS/wDx/wD+Lpf+GjPjt/0TbS//AB//AOLpWYfVK/8AI/uZ9h+WnpR5SelfHn/DRnx2/wCia6X/AOP/APxdH/DRnx2/6Jrpf/j/AP8AF0WYfVK/8j+5n2H5SelHlJ6V8ef8NG/Hb/omul/+P/8AxdH/AA0d8dB/zTTTPzf/AOKp2YfVa/8AI/uZ9h+UnpR5SelfHn/DR/xz/wCiaaZ+b/8AxVH/AA0f8c/+iZ6Z+b//ABVFmH1Wv/I/uPsPy09KPKT0r48/4aP+Of8A0TPTP/H/AP4ql/4aP+OX/RMtM/8AIn/xVFmL6rX/AJH9x9heUnpR5aelfHn/AA0h8cv+iZaZ/wCRP/iqP+GkPjj/ANEy0z/yJ/8AFUWYfVa38j+4+w/KT0o8tPSvj3/hpH44/wDRMdN/OT/4qj/hpH44/wDRMdN/8if/ABVFmH1Wt/I/uPsLy09KPLT0r49/4aR+OH/RMNN/8if/ABVH/DSPxwH/ADTDTf8AyJ/8VRZh9VrfyP7j7C8tPSjy09K+Pf8AhpL44f8ARL9O/wDIn/xVH/DSfxv7/C/Tv/In/wAVRZh9VrfyP7j7C8pPSjyk9K+Pf+GlPjd/0S7Tv/Iv/wAVR/w0p8bv+iXad/5F/wDiqLMPqtb+R/cfYXlJ6UeUnpXx9/w0r8bf+iXad/5F/wDiqP8Ahpb42f8ARLNP/wDIv/xVFmH1Wt/I/uPsHyk9KPLT0r4+/wCGlvjZ/wBEs0//AMi//FUv/DS3xr/6JXp//kX/AOKosw+q1v5H9x9geUnpR5SelfH/APw0t8a/+iVaf/5F/wDiqP8Ahpb41/8ARKtP/wDIv/xVFmH1Wt/I/uPsDyk9KPKT0r4/H7S/xq/6JVp//kX/AOKoP7S/xq/6JVYf+Rf/AIqizD6rW/kf3H2B5SelHlJ6V8ff8NMfGr/olVh/5G/+Ko/4aZ+NP/RKrD8pv8aLMPqtb+R/cfYPlJ6UeUnpXx9/w0z8af8AolVh+U3+NH/DTPxp/wCiVWP5Tf40WYfVa38j+4+wfKT0o8pPSvj7/hpr40/9Eqsfym/xo/4ab+NH/RKbH8pv8aLMPqtb+R/cfYPlJ6UeUnpXx7/w038aP+iUWX5Tf40v/DTfxo/6JRZflN/jRZh9WrfyP7j7B8pPSjyk9K+Pf+GnPjP/ANEosvym/wAaP+GnPjP/ANEosvyn/wAaLMPq1b+R/cfYXlp6UeWnpXx7/wANO/Gb/ok9l/3zP/jQP2nfjN/0Sez/AO+Z/wDGizD6tW/kf3H2F5aelNkjQISBivAf2aPjv4k+J3jbWvDHiLwvZ6PPptoLgmB33A7wpVg3+8D+Br6Al/1RpGLTWjK9FFFAgooooAKKKKACiiigAooooAKo6p/qWq9VHVP9U1AGD4U/5Gp/+uLfzFc/+11/ybp4w/69E/8ARqV0HhX/AJGp/wDri38xXP8A7Xf/ACbn4w/69E/9GpQB87/CD/kmmh/9e3/sxrrK5P4Qf8k00P8A69v/AGY11ldsPhR+o4H/AHeHogo5ooqjqD8qKKKACiiigAopY0eRtsaPI3oqkn9Kt/2Vqmzf/Zt5t9fJb/CldGcqsIuzaKdBpt462fF2fs59JflP61mXPiHSYcj7UJP+ualqqMXLZHVRoVK+tON0auTSVgHxKkjbbPTru4J6YXj9M1ZibxddY+yeHJVU9GkU4/pVeyl1Ol5dVj/Eaj6tI180VUi8M+Prk5ZrS0U+si//AFzVmP4e+I7gf6X4jjjHcIWP+FHLFbyRlKGEh8eIj8tRScdeKje4t0+/cQr9ZAKuQfCyJz/pevXMvqEjA/mTVyH4V+H0OZLrUJfXMij+S0r0lvIzeJyyO9Vv0X+Zgyalp6D5r2D8HB/lUD67pK9b6P8AAH/Cuzh+HXhOMDfYySH1e4f+hFW4/A/hNPu6NAf95mb+Zpc9IzeZZUv5n9x563iLSR0uifohqNvE2kj/AJayn6JXp8PhTw1Gfk0Sw/GFTU6aFocZ+TSbBfpAv+FHtaXZkPN8tW1OT+aPJW8V6UO8x/4BTf8AhLNM7CY/8BFexrpmlqPl0+0H0iX/AAp/2CwHSyt/+/a0vbU+wv7ay/pRf/gR4z/wlum/3ZvyFH/CW6af4ZvyFez/AGOx/wCfW3/79ij7FYn/AJdLf/v2KPbU+wv7bwH/AD5f/gX/AADxkeLNM9Jh/wABFOXxVpR/imH/AACvYjYaeetlbH/tmP8ACo30nSXHzabZn6wr/hT9tT7D/trL+tF/+Bf8A8lTxLpLf8tpB9UNSL4g0g/8vePqpr1B/D2gODv0awb/ALYL/hVaTwj4Xk+9olj+EYH8qPa0n0Y1m+WPenJfNHnia3pT8LfR/jkf0qdL+yf7t5Af+2gFdnL4E8JSDnSI1Pqsrj+RqpN8NfC0v3Le4i/3J2/rmjnpeZazDKpdZL5I52OWJ/8AVyxv/uuDUmPrWhL8KtEPMOoahGfQspH/AKDVRvhbOrYsvEU6egMRz+jU/wB2/tGir5ZLatb1RD+NFSP8NvHEK5tNUEy9t6uP5g1Qn8O/EKwyJLKC5I91yfwGKahF7SRcKeFqfw68X87fmXPxpB9TWNLd+JbME3/hu5QDqVRgP61Evim0U4urW5tyOu5KPZS6G39m1mrwtJeTTN7HvS/jWZb69pE/3b6JT6Odv86vxTwyjMUqSZ6bWBqXFrc5KlGdPSSsPxRj3pc03cvqPzqTJtLcXHvRRuHqPzpaAVmJS/jRRTHYTHvRj3paKAsJj3o7UtFDCyM39jr/AJOW+IZ/6cm/9HJX2FN/qjXx7+xz/wAnK/EP/ryb/wBHJX2FN/qzXC9z8sxX8efqyvRRRSOcKKKKACiiigAooooAKKKKACqOqf6pqvVR1T/VNQBg+Ff+Rqf/AK4t/MVz37Xn/JufjD/r1T/0aldD4V/5Gp/+uLfzFc9+15/ybl4w/wCvVP8A0alAHzz8If8Akmmh/wDXt/7Ma6uuU+EP/JNND/69v/ZjXV12x+FH6jgf93h6IKKKDTOoKPwqG7ure1i824lWNPVj1/xrIh1TU9XuDa+H9NluG6GRl4Huew/E1cYOR1UcHVqrm2j3eiNt3VFLOwVR1JOK7P4WeDl8Ws+oXEzLpcTlNyHmZh1Cn0Hc/hXIaX8NdS1F1k8Ras/J/wBRBz+p4/IV9OeFdHstA0Cz0jT4/LtraIIg6/Un1OayrSjFWTuz57iLMKOEoqnh6nNN7tLRLyHaRomlaTAsOn2MECD+6gyfqetaOOOgoNchd+J7yLxEbQJH9mWURnjk9s5rk1Z8DCFSu292beveHtE121a31fS7S8jYYxLGCfwPavONb+F3hrQoxeabpNu0Cn5vNXeyfie1euCoryBbi2kgcZV1KmqjOS0udOEzLE4X3ac2o9r6HjsMEEC7YYY4gOyIBXafD60hmhu5Zo0kw6qNwzjjP9a5GRDHIyd1JFd/8P4guh+ZjBeVifw4/pTlJtHpZjWk6N29za/s+x/59IP++BR9gsv+fSD/AL4FWaTNZngc8u5z3jGwthoFxJFBEjJhsqoHQ158a9W1qIT6TdREZ3RN/KvKAeKuJ7OWTvBpnf8Agi0tpdAjeWCJ2LvyygnrW59gsv8An0g/74FZPgT/AJF2P/ro/wDOt8VLZ5deUvay16nCfEKCGC6tBDEkYKsTtXGeRXT6PZWb6Tas1rCWMSkkoOeK5z4k/wDH3Zf7jfzFdXon/IHtP+uK/wAqb2OitJ/V4aj/ALBZf8+kH/fArkZ4IR8QY4fKTysD5NvH3D2rtz0rh9TuIbTx8Li4fZGgG5sZx8hFETPCuTclfozrhYWX/PpB/wB8Cj7BZf8APpB/3wKof8JNouP+Pwf98N/hWvG6yIrocqwBBpamEvaR+K5B9gsv+fSD/vgUfYLL/n0g/wC+BVgms2713S7S4a3uLoJIn3htY4/IUaijzy0jc5/4h28EFramGGOMlmztXGeBXR2NjZmzhJtYSSi5Owelcp441Wx1C3t1tJxKUZiw2kYGB6iu0sP+PKHH/PNf5U3sdVXnjRjfzGfYLLH/AB6Qf98CvOvFkaRa/dJGgVQRgAY7CvTz0rzLxj/yMV0fdf8A0EURNMtk3Vd30Dw3osmr3BLEx26H53HU+w969A0/S7GxjCW1uiY74yT9TVfwrara6FbIAMsu9j6k1qHpQ2Y4rEyqzavoJgDpUN3aW11GY7iCOVT2Za5zWPEdzaeIo7GNYzCHRXyOTu//AF11I5pO5jKnOmlJ9TgfFXh7+zkN1abmtj95SclP8RXMCys7qeNbi1gmBcA74we49a9hvIUuLWSCRQVkUqQfevKIkMV+sROdk238mxVxkz2cBjKkoSV9Uehjwp4bx/yAtO/8B1/wrN8VeB9D1Tw5f6da6faWU08JWOaGEKyN1BBHvXVjpQannkne55UMZXhNSU3deZ8jy+DPGmmTKLa9g1BFkAZS2Gxnnhv8a+orHRdKNnAZNLtN/lruzCvXHNcR4ps/sfiCZQCEkYSJ9Cf8c16TB/qU/wB0fyrWrVc7Nnt55m9bHwpSlZWT20+85T4h6ZpNt4J1a4SxtIWS3YhxGAV/GvntWDKCCCD6V9LePtPg1Twdqmn3JYQz27I5U4OPY180ah8O9a03Mvh/VTMg/wCWE3Bx6Z6H9K0ocrVm9T1+FJ0J0pxrVOWV9L7bdx1FYLaxf6ZcC11/TZrWT++F4Pv6H8K2LW5t7qLzbeVZUPdT/nFbSg4n1VbB1KS5nqu61RNRRmioOUKDRRTAzf2OP+Tk/iH/ANebf+jkr7Cm/wBWa+Pf2N/+TkviJ/16H/0ctfYU3+rNcL3PyvFfx5+rK9FFFIwCiiigAooooAKKKKACiiigAqjqn+qar1UdU/1TUAYPhX/kan/64t/MVz37Xn/JufjD/r1T/wBGpXQ+Ff8Akan/AOuLfzFc9+17/wAm5+MP+vVP/RqUAfPPwh/5JroX/Xt/7Ma6uuU+EX/JNdC/69v/AGY11ddsdkfqOB/3eHogrJ1rVxayLaWkZuL2QgJGozgnpkf0qxrd6NP02W56sBhP949K6L4V+GEs7FNe1BBLqF0C6Fh/q1P9T/8AW9a0Vox5pHqxdLDUHiayutku7/yKHhr4ez3ki6j4qneRzytqrYAHoxH8hXodlaW1jbrbWdvHBCv3UjUAVOKWuedWU9z5fHZniMbK9R6dlsiSzGbyAEdZVH6ivXUHyj6V5HZ/8ftv/wBdU/8AQhXrq/dFYyPls0+KIpry2/z/AMJNIf8Ap6H/AKEK9RPWvLdScJ4imdjhVuck+g3UomeXauS8j1L0oNY3/CTaN/z+D/vk0v8Awk+i/wDP4P8Avk0rHH7Cp/Kzz3VVC6ndKOgmYfrXovhKEQ+H7QYxuTcfxrznUpEn1C5kiOVklYqfUE8V6npsYisLeMDG2NR+lVI9LMJWpQiywTwao6HObmyaQnJ86Rfyc4q3cuI7eR+yqT+lYXgKUy6IcnkTNn8cGp6HmKF4ORvuoZSpHBGK8iuozFdTRkY2uR+tevV5d4li8nX7xMY/ebvzGf604noZXK02js/An/Iux/8AXR/51visDwJ/yLsf/XR/51vik9zgxH8WXqcR8Sf+Puy/3G/mK6vRP+QPZ/8AXFf5VynxJ/4+7L/cb+Yrq9E/5A9n/wBcV/lTex0Vv93h8y4elebeOP8AkZJ/91P5V6SelebeN/8AkZJ/9xP5UR3Ky3+N8jEP3TXrth/x4wf9c1/lXkTfdP0r12w/48IP+ua/ypyOnNPskxrzTxh/yMd19V/lXphrzPxj/wAjHdfUfypROfLf4r9DHPQ/SvXbH/jxh/65r/KvIz0P0r1yx/48Yf8Armv8qJHRmu0SY15n4y/5GK7+o/8AQRXphrzPxl/yMV39V/8AQRRE58u/iP0PQ9LGNOth/wBMl/kKsmoNN/48Lb/rkv8AIVYNSzgluzzfxJ/yN7/9do//AGWvRlHArznxJ/yN7/8AXaP/ANlr0degqpHdjPgp+gGvKbobdblH/Tyf/Qq9W715Xff8h6X/AK+T/wChURLy7efoeqDpQelKOlBqTzTkviFaborW9Uco+xz7E8fr/Oupg/1Mf+6P5VV1u0+3aZNbYyWX5fYjkVbhBESAjBCjP5UzWVTmpxi+hn+Jv+QBe/8AXI15ea9R8Tf8gG9/65GvLqcT1sr+CXqV9QsrTULZre9toriJuqSKCK878RfDueyka/8ACtw8bjk2rtkH2U/0NemUg61vCrKGx9Jgs0xGDfuPTqns/keMaRrBnnaxv4ja3yHayMMZP+PtWwK6H4i+E4tcsmvbRRHqkC7o3XjzAP4T/Q+tcT4a1B76xIm4uIW2SDufeul2nHmifTc1LGUPrNBWa+Jdv+AatFFFZnKZv7G3/JyPxE/69D/6OWvsKb/VGvj79jX/AJOQ+In/AF6H/wBHLX2DN/qzXE9z8rxX8efqyvRRRSMAooooAKKKKACiiigAooooAKo6p/qmq9VHVP8AVNQBg+Ff+Rqf/ri38xXO/tfcfs5+MP8Ar1j/APRqV0XhX/kan/64t/MVzv7X/wDybl4v/wCvaP8A9HJQB89/CL/kmmhf9eo/9CauqrlfhF/yTTQv+vUf+hGuqrthsj9SwX+7w9F+RgeOFY6VG/JVZQWHtivZNHmhn0m0mgI8p4UKY9MV5pfW0d3aSW8o+V1x9Pel+HvidtAuB4c1xtlvu/0a4P3Vz2J/u+/b+Wko89Oy6HfjMNLG4FRp/FBt27p/5HqtFIjBlDKwKkZBHQilrj8j41pp2ZLZ/wDH7b/9dU/mK9dX7oryKz/4/bf/AK6p/MV66v3RUyPFzT4oimvKNb/5DF3/ANdmr1c15ZqChvEUqsMqbrBHrzSiRljtKT8jOyPWj8a9UGjaV/z4W/8A3xQdH0vH/Hhb/wDfAp8xv/akf5TzGzjM13DEOrSKP1r1xQAoA4AFecaZAreMliRQFS5YgDsATXpFKRhmU+aUfQo6/IYtFvH7iFsflWF8N3zYXMf92QH8x/8AWroNXszf6bNaCTy/MGN2M45qh4a0R9HM2bjzhJjgJjGPxpX0OaE4KhKL3ubZrzzx9EI9eL4/1kSsfryP6V6HXFfEiIeZZTgckOhP5Ef1ojuXgJctdGt4D58Ox/8AXR/51v1geAv+Rdj/AOuj/wA63xQ9zCv/ABZepxHxJ/4+7L/cb+Yrq9E/5A9n/wBcV/lXKfEn/j7sv9xv5iur0T/kD2n/AFxX+VN7HRW/3eBcPSvNvG//ACMk/wDuJ/KvST0rzbxv/wAjJP8A7ifyojuVlv8AG+Rin7pr1yw/48IP+ua/yryM/dNeuWH/AB4Qf9c1/lRI6c12iTGvNPGH/Ix3X1H8q9LNeaeMP+RjuvqP5CiG5hlv8V+hkHofpXrlj/x4w/8AXNf5V5Geh+leuWP/AB4w/wDXNf5USN812iTGvM/GP/IxXf1X/wBBFemGvM/GP/Ix3f1X/wBBFETny7+K/Q9F03/jwt/+uS/yqwar6b/yD7f/AK5L/KrBqTgluzzfxJ/yN7/9do//AGWvRx0FeceJP+Rvf/rtH/7LXo46Cqkd2M+Cn6C15Vff8h6b/r5P/oVeq15Te/8AIel/6+T/AOhURKy7eXoerDpTXdUALHAzilHSsrxXI0OhXEqEhkCsPwINSefGPNJI1eMUoqCymW4tYp1PyyIGH4ip6BNWdjN8Tf8AIBvf+uRry6vUfE//ACAb3/rka8uq4nt5X8EvUKKKKZ6Yh614rp/lf8Jjrv2X/Uee2MdM7jn9c13fxF8Ww6JZtY2biTU5xtRF58sH+I+/oPX2ri/DenNYWWZubiY75SeSD6V2Uo8kG31PrsnoTw2EqVamnPZJd/M1BRRRSEZ37Gv/ACcf8Rf+vU/+jlr7Bm/1Zr4+/Y1/5OP+Iv8A16n/ANHLX2DN/qzXC9z8rxX8afqyvRRRSMAooooAKKKKACiiigAooooAKo6p/qmq9VHVP9U1AGD4V/5Gp/8Ari38xXOftf8A/Jufi/8A69o//RyV0fhX/kan/wCuLfzFc5+2B/ybl4v/AOvaP/0clAHz58I/+Sa6F/16j/0I11Vcr8I/+SbaF/16j/0I11VdsfhR+pYL/d4eiCqep6fb6hb+VcJnHKsOqn2q5RVJtbHZTqSpy5oOzMvR9d8Q+ESIWB1LS16K3WMex/h/lXonhvxfoeuootboRXBHME3yuPp2P4VxxGaydR8P2N2xkRTby9d0fAz9OlW+Sp8WjNq9LB4/WsuSf8y6+qPaYn2SJJ/dYN+Rr16Fg0SsD1UGvj2w1fxnoICw3I1O1X/lnL8xx9Tz+pr6O+EHjGDxf4YjldPs9/a/urq2J5QjoeecEcg/X0rlrUXFXTuj4viPJKuEpxrxkpQ2uv1XQ7avML9T/wAJTInf7WP/AEIV6fWe+jae+o/b2tx9ozndk9fXFYJnzGGrqi3fqjQoJwOaQfWsvxLqUenabI5Yea6lYlzySaRhCLnJJHLeEF8/xbNN2XzH/M4/rXf1w/w4jLXl5MedqKufckk/yrtzTZ045/vbdkBYAZJAFIrqxwGBP1rH8Zvs8O3XON21f/HhXNfD2TbrMiH+OI/oaEtCYYZzpOpfY781zHxDi3aPHKOsco/UEV0+ax/GEQl8PXQx91d4/A5oW5GHly1YvzK/gIj/AIR5B6SP/Ot8VxHw/wBRSGSTT5W2+Yd8eT37iu3zxQ9y8XBwqyucV8Shi4s27bW/pXV6MpXSbRTwREv8qZqWmWeohBeReYIzleSP5VcQBEVRwAMCi+gp1lKlGHYca818bNnxJcYPRVH6V6JeXEVtbvPM4SNBlia8q1K5a91Ce7YEeY5IHoO1OJ15ZBuo5FY9DXrth/x4Qf8AXNf5V5Eehr12w/48YP8Armv8qJGmabRJjXmnjD/kY7r6j+Qr0s15p4w/5GO6+q/yFEdzHLf4r9DIPQ/SvXLH/jxh/wCua/yryI9D9K9dsf8Ajxh/65r/ACokb5rtEnNeZeMf+Rhu/qv/AKCK9MNeaeMf+Riu/qv/AKCKInPlv8V+h6BpDBtLtSD/AMsl/lVs1zXgTUo59OFi7ATQDABPJX1rpaT3OOtBwm0zznxID/wmJHrNH/7LXoy9BVCfSbCe/S+lgDTpjDZPbpxV/pQ3c0r1lUjFLogPANeTztu1iRs9bk/+hV6L4k1KPTtMkkLDzWG2Ne5NeaW2TcxZOSZBz681SWh2ZdTfLKZ68OlZHjA/8U5d/wC6P51rjpWP4x/5F27/AN0fzqVucFD+JH1K3gO78/RBCxy0DFPw6j+f6V0NcD8P7rydWktiflmTj6rz/LNd9xQ1ZmmMp8lVozvE3/IBvf8Arka8ur0T4g6hDpXgzVdQnVmigt2dgvUivme/8feINVJj0HTBaRHpNLyf8P51tRpOeqPo+Hcrr42EnTsknq3oj0rUr+z063a4vrqK3iH8UjY//XXnniH4hXN/I2n+FbZyxyGunXGPdR2+prnzot1qFx9r13UJryXrt3HA9vYfTFbFrbw20Qit41iQdlGM11KEIebPs6GX4LBe9L95L/yX/gmbpOjfZ5ze3spur1zuaRjnB74z1PvWvR2opSk5blV6868uabCiiikYmd+xp/ycd8Rf+vU/+jlr7Bm/1Zr4+/Yz/wCTjfiL/wBex/8ARwr7Bm/1Zrhe5+V4r+NP1ZXooopGAUUUUAFFFFABRRRQAUUUUAFUdU/1TVeqjqn+qagDB8K/8jU//XFv5iuc/bB/5Ny8X/8AXvF/6OSuj8K/8jU//XFv5iuc/bB/5Ny8X/8AXvF/6OjoA+ffhJ/yTbQf+vUf+hGuprlvhL/yTXQf+vQf+hGuprtj8KP1LBf7vD0QUUUUzpCiiigANXtC1jUND1Bb7TbhoZRwe4cejDuKo0UEzhGpFxkrpnrmi/F+38oLq+lypIOr27blPvg8j9a2T8VvCwjLf6aSB93yDXhVFZ+yieJPh7ByldJr5no3if46m0wukeFb6fnmSdgi49QBk/niuTf4v6ZqVz5mrQ31vKePmQMq+wAPSsWoZre3myJYYnB/vKDWsY00rNHrYXK8qow5ZUnfvfU9Q8G/FDwxaRyxw31vI8rBv3jmMjA6ciuvtviHaXIzbQwTf9c7kN/KvnKfQNJmzm0VSe6Er/KqjeF7VCTbXV1AfZgRQ6NKXWxnV4bymvJyVSUW+6v+R9H6/wCJW1Ow+y/ZPJywbO/PT8KzNC1E6XqS3Yj8zClducda8HhsfEVkc2fiO5UDopdgP5mrcOseP7Zvl1OG4X0cIf5jNT9WXSRH+qlNQcKVaLT73R9If8Jsf+gf/wCRP/rVDeeLxc2ktu2n8SKVz5nr+FfPyeNfG8BxLpdnOP8AZjP/ALK1WU+JOrQgfbPDLfVJGX+aml9Vl0ON8GVk7wSfpJHpykqQQcEcgj1rpdK8X3duqxXsf2lR0cHD/wD1/wBK8Tj+Ktrx5+h3kf8AuuG/nirUfxS0A/622v4z7xqf5Gk8NU7BX4Zxs1aVK575F4w0pl+dZ0PoUzUdx4y09EPkQTyt7jaK8Qi+JnhVus9yn+9bt/SrEfxC8Jvz/aLL9YXH9Kj6vPsee+FcTF60pfcd/reuXmrMBKRFCDkRqePx9azK5tPHXhRh/wAhiEf7wI/pUg8aeFj/AMxyzH1ej2U+x0QynE0lyqk18mb56Gutt/GbRQRxfYM7FC58zrgfSvNR4x8LH/mO2P8A38FH/CY+F/8AoPWP/f0UOlPsY1sorVvjpvTyZ6b/AMJsf+gd/wCRP/rVzer3v9o6jLeeX5fmY+XOccVy3/CY+Fh/zHbL/v4KY3jXwqOut2p+jZoVGXYVHJK1OV4UpfczoD0rrbfxmYoUi+wZ2KFz5np+FeWyePfCaf8AMWjb6Ix/pVeT4jeFE4+3yN/uwP8A4U/YTfQ2qZDiq9uajL7mevf8Jsf+gf8A+Rf/AK1c1q97/aGoy3ezy/MI+XOcYGK8+k+J/hdfuPeSf7sBH86qzfFTRx/qdP1CT/gKj+tNYap2NaHDGMpy5oUWj0S3nlt50ngkaKRDkMprqtO8ZlVCX1sWYfxxd/wrwd/invOLbw9dP6bpsfyU1Xm+IXiWX/j08ORxg9DJvb+WKr6rN7m9ThPF1v4kEvVr/M+kx4v0krn9/n08s1SvfGsAUiztZHbsZOBXzjJ4r8e3IwkFnbZ6EIuR/wB9E1Vku/HN1xca8Yge0bbf/QRQsL3aFDguMdalWK+d/wAj23VL+6v5zcXku44wM8Ko9BWRPruj2MgkudTtI9jBiDMM8e1ePSaHf3LZv9cu5vXk8/mafD4X0tG3SCaU/wC2/X8sVfsYLdnpwyDA048s6112S/zPb7749+FrVTtVrgjtCSc/jjFcv4i+PX9q2EtnpXhe5kEgx5ksuAOfYGuGt9J06A/urKEe5XJ/WrqqqjCqFHoBimoUo9Lk08myag040pSa7v8AyHaX418cjWbW9S3tbaCGVZDFgLvUdVJOTyO4r1KH4xz7B5ugIH77bkkf+g15ZRUzUZdBZhgMHjZJuko27HoviX4oHWtDvNLfRREtzEY9/nbsZ9sV5yBgccClopRSirInCYKlhIuFJWTCiiimdQUUUUAFA60UDrTBmf8AsZ/8nGfEb/r2P/o4V9gTf6s18f8A7Gf/ACcX8Rv+vf8A9rCvsCb/AFZrhe5+V4r+NP1ZXooopGAUUUUAFFFFABRRRQAUUUUAFUdU/wBU1Xqo6p/qmoAwfCv/ACNT/wDXFv5iub/bB/5Ny8X/APXvF/6OSuk8K/8AI1P/ANcW/mK5v9sL/k3Hxf8A9e8X/o6OgD5y+FmqaZB8OtDim1GzjdbUBlaZQRyeoJrpf7Z0f/oK2P8A4EL/AI1P8Ef2YPht4w+E/hzxNq0mti+1GzE04huwqbskcDbx0rs/+GO/hL/z18Q/+Bw/+JrZVmlY+lo8STpU1BQWnmcN/bOkf9BWx/8AAhf8aP7a0f8A6C1h/wCBCf413P8Awx38Jf8Anr4h/wDA4f8AxNH/AAx38Jf+eviH/wADh/8AE0e3fY0/1oqf8+195w39taP/ANBaw/8AAhP8aP7a0f8A6C1h/wCBCf413P8Awx38Jf8Anr4h/wDA4f8AxNH/AAx38Jf+eniH/wADh/8AE0e3Y/8AWip/z7X3nC/23o3/AEF7D/wIT/Gj+29G/wCgvp//AIEJ/jXdf8Md/CX/AJ6+If8AwOH/AMTR/wAMd/CX/np4h/8AA4f/ABNHt32D/Wip/wA+195wv9t6L/0F9P8A/AlP8aP7b0X/AKDGn/8AgQn+Nd1/wx58JP8Anr4h/wDA4f8AxNH/AAx58JP+eviH/wADh/8AE0e3fYX+tFT+RfecIdc0X/oMaf8A+BKf40f25ov/AEGNP/8AAlP8a7v/AIY8+En/AD08Qf8AgcP/AImj/hjz4Sf89PEP/gcP/iaPbsP9aKn/AD7X3nC/25ov/QY0/wD8CU/xpP7c0T/oMaf/AOBKf413f/DHnwk/56eIP/A4f/E0v/DHnwk/v+If/A4f/E0e3fYP9aKn/PtfecJ/buif9BjT/wDwJT/Gk/t3RP8AoM6d/wCBKf413n/DHnwj/v8AiH/wOH/xFH/DHfwk/v8AiH/wOH/xNHtn2D/Wip/z7X3nB/27on/QZ0//AMCU/wAaP7e0Qf8AMa07/wACk/xrvP8Ahjv4R/3/ABB/4HD/AOJo/wCGPPhH/f8AEH/gcP8A4mn7dj/1oq/yL7zgjruhHrrOmn/t5T/GmPq/ht/vanpJ+s8f+Negf8MefCP+/wCIP/A4f/E0f8MefCP+/wCIP/A4f/E0fWJFLiyuto/izzlr/wAKN96+0b/v/H/jTGufCB63mjf+BCf416T/AMMefCP+94g/8Dh/8TR/wx58I/73iD/wPH/xNP6zM0XGOKWy/FnmRl8Gk/8AH7o//gSn+NNLeCz/AMv2k/8AgWn+Neof8MefCP8AveIP/A8f/E0f8MefCP18Qf8AgeP/AImn9amWuNcatvzZ5b/xRXfUdM/C8X/GjHgrH/IR0z/wNX/4qvUv+GPfhF6+IP8AwPH/AMTR/wAMe/CL18Qf+B4/+Jo+tTH/AK7Y3+mzy0HwUP8AmI6V+N4n+NKJfBQ/5f8AR/xu0/xr1L/hj34Rf9TB/wCB4/8AiaP+GPfhF/1MH/geP/iaPrUxf67Y3+mzzBbjwWv/AC/aL/4Ep/jTxe+Dl6X+iD/t4j/xr0z/AIY9+EP/AFMH/geP/iaP+GPfhD6a/wD+B4/+JpfWZkvjLFvdfizzdNV8KL93VNFH/bxH/jUi674bX7us6Qv0uYx/WvRP+GPfhD6a/wD+B/8A9jR/wx98IfTX/wDwP/8AsaX1iRm+LcQ94/izz7/hIvD/AG17Sx/29p/jR/wkXh/vr2l/+Baf416F/wAMe/CD+7r/AP4H/wD2NH/DH3wg/ua//wCB/wD9jR7dkPimq/sL7zz3/hIvD3/Qe0v/AMDI/wDGkHiLw9/0H9K/8C4/8a9D/wCGP/hB/c1//wAD/wD7Gl/4Y/8AhB/c1/8A8GH/ANjS9u+wv9Z6n8iPO/8AhI/Dv/Qf0r/wLj/xpf8AhIvD3/Qe0r/wMj/xr0P/AIY/+D//ADz1/wD8GH/2NH/DH/wf/wCeevf+DD/7Gj2z7B/rRV/kX3nnn/CR+Hv+g9pX/gZH/jR/wkfh3/oPaV/4Fx/416H/AMMf/B//AJ569/4MP/saP+GP/g//AM8te/8ABh/9jR7Z9hf6z1f+faPO/wDhI/Dv/Qf0r/wLj/xo/wCEk8O/9B/Sv/AuP/GvRP8Ahj/4Pf8APLXv/Bh/9jS/8MgfB7/nlr3/AIMP/saPbsP9aKv/AD7R51/wknh3/oP6V/4GR/40n/CSeHf+g/pP/gXH/jXo3/DIHwe/55a9/wCDD/7Gj/hkD4P/APPHXv8AwYH/AOJo9sw/1nqf8+1955z/AMJL4c/6D+k/+Bcf+NH/AAkvhz/oP6T/AOBcf+Nejf8ADIHwf/5467/4MD/8TR/wyB8H/wDnjrv/AIMD/wDE0/bsP9Z6n/PtHnP/AAkvhz/oP6T/AOBcf+NH/CS+HP8AoYNJ/wDAuP8Axr0b/hkD4P8A/PDXf/Bgf/iaP+GQPg9/zw13/wAGB/8AiaXt2H+s9X/n2jzr/hJfDn/QwaT/AOBkf+NJ/wAJL4c/6GDSf/AyP/GvR/8AhkD4Pf8APDXf/Bif/iaP+GQfg9/zw13/AMGJ/wDiaPbMP9Z6v8iPOv2KZoLn9oP4hz200c0L2u5HRgysPOHII4NfYk3+rNfIn7Hug6f4X/aW+J3h3ShItjp0bW9uJH3MEWcAZPc19dzf6s1ifNVJ883LuV6KKKCAooooAKKKKACiiigAooooAKo6p/qmq9VHVP8AVNQBg+Ff+Rqf/ri38xXN/th/8m4eL/8Ar3i/9HR10nhX/kan/wCuLfzFc1+2H/ybh4v/AOveL/0dHQBofss/8m9+C/8AsGr/AOhNXpleZ/ss/wDJvfgr/sGr/wChNXplABRRRQAUUUhNAC0jVyfjj4g+GfB8ROq6gv2jGVtovnlb/gI6fU14T4z+PniLUmeDw/bR6VbE4WRwJJiPX+6v6/WuilhqlTZH0GU8MZjmutCn7vd6I+mry8tLOFpbu5ht4xyXkcKAPqa5LVvin4D0wss/iO0dh/DCTIf/AB2vj/Wda1fWbn7Rq2p3d7Lj700pbA9vSqAAA4Arthl6+0z7/BeF8bJ4mtr2iv1Z9XXPx78BxkiOTUZcd1tjg1DH+0D4IY4ePU1Hr9nz/WvleitfqNI9leGuUpWcpfev8j660743fD68O1tTmtT/ANN4GX/Gut0bxf4Y1ghdN12wuXI4RZhu/I818MUqkqdykqfUcGoll8HszhxPhhhJK9Cs0/Oz/wAj9AlYHkEEU4V8U+FviV408OFFsdamlgTgW9z+9jx6AHkfgRXtHgX4/aRqDR2nia2Olznj7Qh3Qn691/zzXJUwVSGq1PiM14FzTAJzjH2kV1jv9x7dRVWwvbW/tkurK5juIJBlZI33Kw9jVmuNpo+NacXZoWigUCgQUUUUAFFFFABRRRQByHxU+I3hj4aaFb614ruZ7ezuLkW0bQwmQmQqzAYHsp5rzb/hrT4Mf9BjUv8AwXSVzf8AwUb/AOSN6N/2Ho//AERNXwjoWnyatrVjpULpHJeXCQIz/dUswUE47c0AfpHpP7T/AMGNRnWEeKjaFjgNc2siL+JxXrej6pp+s6bDqWk31vfWU67op4JA6OPYivyk+MXw+1b4Y+OLjwprNzaXNzDEkoltiSjq4yCMgGvoj/gnL4r1FPE2u+DpbmSTTpbX7ZDCzZEcqsFYj0yCM/QUAfW/xF8feE/h/ov9reK9Yg0+3YkRK3zSSsOyIOWP0rw2+/bP+G8OoeRbaLr9zb5x9oESJx67S2a+WP2rvGeo+Mvjf4hku5X+yaZdyadZQ7srHHExQkD1ZgWP19qi8C/CZvE3wT8XfEf+1zbHQJVjjtBDuE/Cs5LZ+XAYY4NAH6B/Cn4zfD/4mM8HhjWQ99Gu57K4Typwo6sFP3h7jNeh1+PnhPXtT8MeJLDX9HupLW+sZ1mhlQ8gg9PcHoQeCDX63+E9WTXvC+k65GnlpqFlDdBP7okQNj8M0AUPiL400LwD4Wn8S+JJ5YNOgdEd44jIwLHA4HPWvOfDv7T3wk17XrHRLDWL37XfTrBD5tk6JvY4GWPAGaq/t0/8m66v/wBfNt/6MFfnDYXM1lewXlu+yaCRZY29GU5B/MUAfqz8V/il4R+GFnYXfi66uLeK/keOAw27S5ZQCc46cEVj/DD47/Dz4j+JH8P+Fr+8nv1t2uSsto0Y2KVBOT7sK+cv22vEkHi/4JfDHxLCcjUPMmYZ5DGJNwPvnNcj/wAE8/8AkvNz/wBgO4/9GQ0AfdHxA8ceF/AehNrPirV4NOtM7U3nLyt/dRRyx+leEal+2f8ADe3v/Is9H1+8t8489YkQfXazZr5q/bL8Zah4q+OWs2k87mx0aT7DaQ7vlQKBvOPUtnP0FYfw3+FZ8X/Cnxv44bVmtP8AhGYo3jtxBvFyWySC2RtwB6HrQB+gXwo+N3w8+Jdw1l4c1gjUVUsbG6j8qYgDJKg/eA9iad8VvjV4E+GWq2mmeLL27t7i7g8+EQ2rSgpuK9R05Br8vdA1bUNB1uz1nSrmS1vrKZZoJY2wVZTkV9g/tKfDbx98bk8E+MfCOlQXVvLoEZuC9ykW2R2LEAMRxzQB6h/w1r8GP+gxqX/guko/4a1+DH/QY1L/AMF0lfnx4z8N6t4Q8UX/AIb12BINSsJBHcRo4cKxAPDDg8EV0Pwt+FHjb4mLfN4Q06G8FgUFx5lwkW3dnH3iM9DQB+nnw78ZaH498K23ibw5PLPptyzrG8kZRiUYq3B9wa6KvLv2WfCOu+BvgvpHhrxJapbalbS3DSxpIrgB5nZeV4PBFeo0AFFFFABRRRQB8rfs0/8AJ3Xxf/66yf8ApRX1NN/qzXyz+zR/ydx8YP8ArrJ/6UV9TTf6o0AV6KKKACiiigAooooAKKKKACiiigAqjqn+qar1UdU/1TUAYPhX/kan/wCuLfzFc1+2J/ybf4u/64Rf+j466Xwr/wAjU/8A1xb+Yrmv2xf+TcPF3/XCL/0fHQBofstf8m+eC/8AsGr/AOhNXpleZ/stf8m+eC/+wav/AKE1emUAFFFV7+7t7Kzlu7udIYIkLu7nAUDqTQlcaTbsh91PFbQPNPIkUSAszscAAdya+e/iv8c5JGl0nwY4VOVk1EjO7/rmP/Zvy9a5T41fFO78X3T6VpMskGhxnGBw1yf7zf7PoK8ur1cNg0vemfr/AAnwHFRjiswV29VH/P8AyJLq4nu7l7m6mknnkOXkkbczH3JqOjuK9F+Hvwh8UeLFju5o/wCytObnz51O9x/sp1/E4H1rulOMFdux+j47McFlVHnryUIr+tEeck474q/pekatqknl6dpt5dvjOIYWb+Qr6u8IfBnwXoKJJPZHVLoDmW7O4Z9l6CvQrS0trWJYra3ihjXgLGgUD8BXDPMIp+6rn53mHidTi3HCUr+b0/A+MrL4X+P7td0Xhi9UH/nrtj/9CIqzJ8IviGi7j4cmPHaaMn/0Kvqrxt408J+CtPW/8Va9YaRA5xGbiTDSHuFX7zH6A0ngjxr4T8bWD33hTXrHV4EIEht5MtGT0DqcMp+oFY/2hPseC/EvNG9IR+5/5nx9qXgbxjpqs954a1ONV5LCAsAPqK551aNtsiMjdMMMH9a/QIgegrF8QeE/DmvxldX0azusjG54xuH4jmtI5h/NE9DB+J9ZP/aaKa7p/o/8z4Wor6J8cfs+Wsoe68J37W0nX7Lcnch9g3UfrXhPiTQNY8Oai1hrVhNZzjpvHyuPVW6EfSu6lXhV+E/Q8n4ny/N1ahO0v5Xo/wDg/I1fAXjvxD4MvVl0q6Jtif3tpKcxOPp2PuK+pvhl8R9E8b2ObWT7NqEa5ns5G+dfcf3l9xXxjVrS9QvtK1CHUNNuZLa6hbdHIhwQf89qzr4WNVX6nmcScGYXNoOpSXLV79H6/wCZ99dqWvNPgt8TbXxrYfYr4pb61br+9j6CUf31/qO1eljpXizhKDtI/Bcdga+BryoV42kgoooqDkCiiigAooooA+Y/+Cjf/JGtG/7D0f8A6Imr4i+HP/JQPD3/AGE7f/0Ytfbv/BRv/kjWjf8AYej/APRE1fEXw5/5KB4e/wCwnb/+jFoA9j/b9/5OFuP+wXa/yatD/gniT/wu67HrpEv/AKElZ/7fv/Jwtx/2C7X+TVof8E8f+S33f/YIm/8AQkoA8U+LTF/in4rc9W1m7J/7/NX0B8Cv+TJvij/18Sf+ioq+fviv/wAlQ8Vf9hi7/wDRzV9A/Ar/AJMm+KP/AF8Sf+ioqAPliv1o+CRz8HvB5P8A0BLT/wBFLX5MV+s3wR/5I74O/wCwLaf+iloA89/bp/5N11f/AK+bb/0YK/Noda/SX9un/k3XV/8Ar5tv/Rgr87fDGj3Ov67baRZ4+0XJYRgjqQpOP0oA63WPFn9qfAfQ/Cs8gM2i61cPEpPPkzRqw/J1f8xXpv8AwTy/5Lzc/wDYDuP/AEZDXzmwIJBGDnmvoz/gnl/yXm5/7Adx/wCjIaAPKfj0S3xs8Zk/9Bu6H/kVq9n/AGcP+TUfjF/1xT/0Bq8X+PH/ACWvxn/2G7v/ANGtXtH7OH/JqPxi/wCuKf8AoDUAfMNfqv8As3sX+A/gpj1OkQ/+g1+VFfqt+zZ/yQTwV/2CIf8A0GgD8/v2t/8Ak43xn/1+p/6KSvev+Can+p8Zf71t/J68F/a3/wCTjfGf/X6n/opK96/4Jqf6nxl/vW3/ALPQB9k0UUUAFFFFABRRRQB8rfszf8nbfGD/AK6yf+j6+ppv9Wa+Wf2Zf+TtPjB/12f/ANHmvqab/VmgCvRRRQAUUUUAFFFFABRRRQAUUUUAFUdU/wBU1Xqo6p/qmoAwfCv/ACNT/wDXFv5iuZ/bF/5Nv8Xf9cIf/R8ddN4V/wCRqf8A64t/MVzP7Y3/ACbf4u/64Q/+j46ANL9lr/k3zwX/ANg1f/Qmr0uvNP2W+P2fPBf/AGDV/wDQmr0o0AIxAGc9q+Yf2ifiO+t6jJ4X0e4I022fFzIh/wBfIP4f90fqa9Q/aE8bN4W8J/Y7KULqepBooSDzGn8T/lwPc18lZJySck9TXpYGhf35H6l4fcNRxEv7QxC91fCvPv8AIKKWNHkkWONWd2OFVRkk9gKdNFJBM8M0bxyxsVdGGCpHUEV6h+y88ebkvqdn8GNV8MaR4ygn8UWCTwNhYZpOUt3zwxXoR79q+ybZ4ZYEkgdHiZQUZDwR7V8AV7F8CvitL4enh8O+IJmfSJGCQTNybYk9D/sfy+lcGMw8prnifmXHfC1bGf7dh25NLWPl3X+R9C+LfGHhbwjbxz+JvEGnaSkpxH9qnVC/+6Dyfwq7oGt6Rr+mpqWh6pZ6lZyfdntZlkQn0yO/tX5d/tEeKNT8W/GDxFqWpXbzrHeyQWqlsrFAjEIq9sYGfcknvXqP/BPvxLqmn/GCbw3FcyHTNUsZXmtyfkEkeCrgdjjI4659q8g/FmnF2ZyX7Z+u6jrH7QfiC3vZ3eHTWjtbWMn5Y0EascD3LEmm/saa5qOj/tBeHbexuXjh1KR7S6jB+WSMoxwR3wQCKz/2tlK/tF+MQRg/bEP/AJCSmfsnf8nFeC/+v8/+i3oEfXX7WH7Q1z8LL+08M+GrG3u9euIBczS3ILRW8ZJCjaCCzHaeOMDHrXEfs8ftX614k8c2Xhbx7ZWAXU5hBaXtnGY/LlbhVdSTkE8Z7Z9K8o/b2/5OFvv+vC1/9FivLfg5/wAlZ8Jf9hm0/wDRq0AfrXisbxZ4a0fxPpcmnazZR3ELDgkfMh9VPUEVq3Vxb2lvJcXU8UEEY3PJI4VVHqSeAKz9C8SeHteMg0TXNN1Mxf6wWt0kpT67ScU02ndF06k6U1ODs11R8o/Fv4Yan4HuTdQl73RpGxHcY+aM9lf/AB7157X33qdjZ6nYTWN9AlxbTIUkjcZDA18hfGb4fXHgfXd1uHl0i6Ym1lPJQ9TG3uP1FevhcV7T3Zbn7ZwZxk8e1g8Y/wB50ff/AIJxmj6le6RqlvqWnXD291buHjdT0P8AUdse9fZHwm8b2njbwxHfptjvIv3d3ADyj+o9j1FfFldh8IvGM3gzxhb3xdvsE5EV5GOhQn731Xr+daYqgqsdN0enxpw3HNMI61JfvYarzXb/ACPtQEUtQ208VxbxzwyK8cihlZTkEHkGphXhn8+tNOzCiiigAooooA+Y/wDgo3/yRrRv+w9H/wCiJq+HvAU0Nv440K4uJEihj1CB3d2wqqJASSewr9Cv20vAPin4ifDXTNG8J2C3t5BqyXEiNKqYjEUqk5Puw/OvkUfst/GjP/IsRf8AgZF/jQAn7aPiXRPFXx1vdR8P6nb6lZR2dvAJ4G3IzKp3AHocE9RXV/8ABO+J2+NF/KAdqaRLn8XSuat/2VvjRM+z/hHLWP3kvogP519Wfsl/Ai5+E1nf6trt5Bda9qUaxukGTHbxDnaGP3mJ6npwKAPhL4120ln8YPGNtKjI0et3Ywwwcec2P0r2z4J6pYW/7GPxRtJruGOc3WFjZwGO+ONVwPcg/lXrH7WP7Nl9471uTxt4JeBdZlRVvrKZ9i3O0BRIjHgPtABB4OB3zn5Vufgb8X7a5a1fwDrZbdj5Ityt75BwaAPNwCWAAyScCv1v+ElrLY/C3wpZzoySw6NaJIp6qwhXINfH37Pv7KHiS78RWevfEi1TTNJtXWYaaXDT3TA5CPjhF455yeg9R90KoUADgCgDw39un/k3XV/+vm2/9GCviD9mVVf4/eCkcAq2qxgg9CDnIr78/as8I6944+DOo+HvDdoLvUZp4WSIyBMhXBPJ46V8ufAz9nf4r+Gfi/4X1/WPD0cGn2OoRzXEguo22oOpwDk0AeLfHXws/g34t+JPDxR1it752g3DG6JjuQ/TaRXq/wDwTy/5Lzc/9gO4/wDRkNeo/tl/Ajxh46+IOn+JvBelx3pmshDfAzKhV0OFPJGcqQP+A1U/Y6+CnxE+H3xZm13xVoqWdg+lzW4kFwj/ADs8ZAwDnopoA+bf2jbKax+O3jO3mQq39rTSYI7Od4/RhXqX7POpWVv+y38YrWa4ijmMERVGcBm3KwGB35r2v9rT9nO7+ImpDxj4OeCPXhEsd1aTNsS7UcKwborgcc8ECvku7+Bfxfs7p7WTwFrRbOMxxBlb3BBwRQB5tX6w/Aayl074MeELKZGSSLSYAykYIygP9a+QfgR+yd4s1TxBZ6t8QrVdH0aB1leyZw1xc4OdhA+4OBknnB4r7xt4o4YEhiQJHGoVFAwFAGABQB+X/wC1v/ycb4z/AOv1P/RSV71/wTU/1PjL/etv/Z65n9of9n34p+LfjR4m8RaHoEdxp19dK8Epuo13KI1GcE5HINes/sR/C/xr8Nk8Sr4u0tbH7aYDb4mV923dn7p46igD6WooooAKKKKACiiigD5W/Zk/5Oy+MJ/6bP8A+jzX1NN/qzXyz+zH/wAnY/GH/ru//o819TTf6s0AV6KKKACiiigAooooAKKKKACiiigAqjqn+qar1UdU/wBU1AGD4V/5Gp/+uLfzFcz+2P8A8m3+Lv8ArjD/AOj466bwr/yNT/8AXFv5iuY/bJ/5Nu8W/wDXGH/0fHQBp/su/wDJvvgv/sGp/wChNXpEjKiFmOABkk15x+y9/wAm/eDP+wan/oTVofHTXz4e+G2qXMbhbi4T7NDz/E/Bx+GaqEeaSj3OjCYaWKrwow3k0vvPmP4v+J28WeO77UFkLWkTeRajPAjU4z+JyfxrkOlAqxp1nPqGpW1hbKWmuZVijA9WOBX0UUoRt2P6iwmHpZbg40o6RgvyPYv2Y/A66pqj+K9RhD2tm2y0Vhw8vdv+A/zPtXb/ABz+FEfiKGTX9AhSPV41zLEBgXKj/wBm9D3r0rwXodr4c8M2GjWihY7aEKf9pv4j+JrYIrxamKk6vOj8Ax/FWLqZs8fRlazsl05ez9ep+f8ANFLDM8M0bRyxsVdGGCpHUEdqZX1F8dPhRH4jhl1/QYkj1iNcyxAYF0B/7N6HvXzBNFJDM8MyNHKjFXVhgqR1BFetRrxrRuj9r4c4iw+d4fnhpNfFHt/wDifH/hBNWje/09FW9UZZR/y1/wDr10n7BcJj/aHhjmQpImm3PDDkH5f/AK9XzXQ/BKXRfDPxl03xXfP9mTypbedwPl+cYDN9DjJrjxWEv70D47jTgxVlLHYKPvbyj3815nkn7XxB/aN8YEH/AJeY/wD0THUH7J3/ACcV4L/6/wA/+i3p/wC1nPHc/tDeLp4WVo2uY9rKcgjyU5pn7J//ACcV4L/6/wA/+i3ryz8baadmdZ+3v/ycLe/9g+1/9Ary34Of8lZ8I/8AYZtP/Ry16l+3uP8AjIW9/wCwfa/+gV5b8HP+Ss+Ef+wzaf8Ao5aBH0z/AMFGvF+sQ6voPg22u5YNMktWvbiNGIEz7yqhvUAA4HvXy/8ADTxdrHgjxrpniLRLqWC4trhGZVYqsyZ+aNvVSMivf/8Ago//AMlS0Dj/AJhH/tV6+X7X/j5i/wB8fzoA/Y+3cy28cuAN6hsfUZrF8deGrLxX4au9GvkBWZD5b45jcfdYe4NbFh/x4W//AFyX+QqYinFuLujSlVnRqKpB2a1R8E69pd3oms3ek36bLm1lMbjHXHcex61Rr3n9q/wusN5Y+KraLAmP2a6KjqwGUY/gCPwFeDV9BQqe0pqR/TPDmbLNsvhiHvs/Vbn1R+zF4pOs+DG0a6l3XWlMI13Hloj938uR+Ar10dK+PP2fNdbQ/iXZI8m23vwbaQdiTyv6ivsMdK8jGU+Spp1Pw/jXK1l+azUVaM/eXz3/ABCiiiuU+SCiiigAoxRmigAxQKKKACjFFFABiiijIoATFLiiigAxQRRRQAmKMe9LRQAmKWiigBCOaMc0tFABRRRQAUUUUAFFFFAHyt+zH/ydh8Yf+u7/APo819TTf6s18tfsxf8AJ1/xh/67v/6PNfUs3+rNAFeiiigAooooAKKKKACiiigAooooAKo6p/qmq9VHVP8AVNQBg+Ff+Rqf/ri38xXMftk/8m3eLf8ArlB/6Pjrp/Cv/I1P/wBcW/mK5f8AbK/5Nu8W/wDXKD/0fHQBq/svf8m/eDP+wYn82rif2vNUK2+iaMrYDu9w49QBgfzrtv2X/wDk3/wX/wBgxP5mvHf2qLxrj4lR2hPyW1imPqxJP8q68FHmqo+w4Fwyr51Sv9m7+5Hk1emfs16KNW+JcFxIMxadC1yQRkFuFX9Tn8K8zr6E/ZDsl8jXtRK/MXigBx6Asf5ivUxUuWkz9f41xbwuTVZR3en3n0AvrS1yPxb8d6X8N/AWo+LNWVpYrVQI4EOGmlY4RB9T37AE9q+N7T9tLx8viAXN14f0N9J8zLWiK4lCegk3dffbXgH84H3qRnrXjvx0+FEfiKGXX9AhWPWI1zLEvAuQP/ZvQ967f4WeP/DvxH8J2/iLw5diWFwFmhY4lt5Mco47Efkeorqu9aU6sqcuZHfluZYjLcQsRh5Wkvx8mfn9LG8UrxSoySIxVlYYKkdRTT0rkNX8Yf2d8UfEul6i5NodWuBG56x/vD+ldcjLIgdGDKwyCOhFe3QxEa0brc/orh7iHD51h1ODtJbrt/wDjviD4SGsRtqFkMXqj5l/56Af1xVT9lSKSL9o/wAGxyKVdb8ggjGP3b13tWfhxp2k6b8ZvC/iy4lS0WzvQ1y5HylSpXJ98muTF4S/vwPi+NODFWUsdgo+9vKPfzXmY37fu3/hoGfHX+zLbP1wf/rV5R8HePix4SJ7azaf+jlr0/8AbuuYLr4/3klvMkqDTrUZRgRzHnH5HP415j8HAG+LXhEHodatP/Rq15Z+NtNaM93/AOCj3/JUtA5/5hH/ALVevl+1/wCPmL/fH86+n/8Ago8f+LqaD/2CP/ar18wWv/HzF/vj+dAj9jrD/jxt/wDrkv8AIVMag0//AI8Lf/rkv8hU9AHIfF/RF1/4d6xYFN0ggMsX++nzL+or4pByARX6AXUQlgeNuQykH8a+DdftfsWvajZgYEF3LGB7K5A/SvUy6XuuJ+veF2Ldq+Ge2jX5FfT7qSxv7e9iOJLeVZV+qkH+lfYvxK8cSeEvg/qHji0tI757SzW4SF2Kq+cdSPrXxpX1VpvhtfiR+zdbeF5b9rMahpqW73ATeUKkDOMjP3aeYx91SL8UMMnToV+t2v1Pn3/ht7Xf+hF07/wMf/Cj/ht/XP8AoRdO/wDAx/8ACvPP2mvgFa/B7RNI1GDxJLqx1G5eAo9sI9m1Q2eGOeteQ+BdEXxJ420Pw69wbZdT1CCzMwXcYxJIqbsd8ZzivKPx4+7P2b/2ktT+K/xBk8M3fhmz02NLGS686K4ZzlSoxgj/AGqd8f8A9qjRfAGuXHhnw1psWv6zbNsupHl221u/dCRyzDuBjB4PIIEPwy/Z9h+CV1rnjyz8VzanNbaHdqkL2gjAOzeGzuPQp+tfAl5cTXd3Nd3EjyzTSNJI7HJZickk9zk0AfTFv+2j8REvfNm0DQJYM/6nZIvH+9uzX0f+zt+0J4d+LJfSmtW0jxDDH5j2TvuSZR1aJu+O6nkDnnmvkz4i/Dzwvo37JHgjxtZ2GzX9R1Epd3fmMTKjCYhSM442LjA9a85+BetT+H/jD4T1aCR4zDqsAcqcZjZwrr9CpI/GgD7f/ac/aE1H4Q+KtM0az8O2mqJeWX2lpJZ2Qqd5XGAPasn9nn9prVfij8SoPCd14Xs9OiltpZjPFcM7AoAcYIryj/gpB/yU3w7/ANgg/wDo1q5b9gf/AJOGs/8AsHXX/oIoA9N8T/tm63o/iTU9JTwTp8q2V3Lbq5u3BYI5XJ49q93/AGZvitefFzwZfa/eaRBpj21+1qI4pC4YBEbdk/736V+bvxJ/5KH4j/7Ctz/6NavrL9kPVZ9D/ZN+IGr2zbJrSa7ljOejC1jwaAOq+On7WejeDNdufDvhDSotf1C0cx3NzLLtto3H3kXby5HcjAznrXkNr+2j8RI7vzZ9B0CaDP8Aqtjrx/vBs18xySPI7PIxd2JLMxyST1Jr6L+Lnwz8JaB+yj4I8Zadpwi12+lj+2XXmMTMJFdsEE4AGBjAFAH07+zz+0T4c+K0p0aa0bRvEUce82jvuSdR1Mbd8d1POPWsn9pz9oTUfhD4s0zRbPw5a6ol7Y/amklnZCp3suAAP9mvhr4Maxc6D8WfC2qWj7JYdVgGf9lnCsPxDGvd/wDgpBj/AIWh4cI/6A3/ALWegD1P4A/tQar8TPidYeELnwrZafFdRyuZ47hnZdkbP0I74rlvGH7ZOt6F4s1fRE8FafMlhezWyyG7cFgjlcnjvivIv2Fv+TjtE/697r/0Q9eafFn/AJKj4q/7DF1/6NagD9Ev2YPi9e/F/wAOarq17o1vpbWN2tuqQylw4K7snPSu2+LHiibwV8Odd8VQWiXcumWjXCwOxUORjgkdK+e/+Cbn/JPfE3/YUT/0XX0R8TvC6eNfAOs+FHvGsl1O1a3M6pvMYOOcZGelAHyN/wANva7/ANCLp3/gW/8AhR/w2/rn/Qi6d/4GP/hXDftKfs7Wvwh8HWGvQeJ5tWa6vhaGJ7URhQY3bdkMf7uPxrw7w1py6v4i07SmlMQvLqO3LgZK72C5x+NAH3V8Af2ndV+JnxCTwxdeFrLT4ms5rjzo7hmbKAEDBHevPz+29robH/CC6d/4Fv8A4V6h8Gf2ZLT4W+Mm8VweLZ9TaOzmh8h7QRgh165DHpivz2k++31oA/Q1/wBonU1/ZsT4sf8ACN2n2ltR+x/YvPbZjzNu7djNeX2n7bWuz3UMH/CDaavmSKuftb8ZOPSufm/5R4Rf9h8/+jjXzVpP/IVtP+u6f+hCgD9Hv2mfjhf/AAj0zw5eWeg22pnWPN3rLMyeXsVDxjrnf+leJf8ADb+uf9CLp3/gY/8AhWj/AMFGv+Ra+H3/AG8/+gQ18sfC7wynjP4g6J4Wku2s11O6W3M6puMee+OM0Afa37Pv7Tuq/E74l2nhK68LWenxTwSymeO4Z2Gxc4wRX05Xzt8D/wBmGz+GHxCtfF0Pi2fUmt4ZYvs72YjDb125yGPSvokdKAPlf9mH/k674w/9d3/9Hmvqab/Vmvln9mH/AJOs+MP/AF3f/wBHmvqab/VmgCvRRRQAUUUUAFFFFABRRRQAUUUUAFUdU/1TVeqjqn+qagDB8K/8jU//AFxb+Yrl/wBsv/k27xb/ANcoP/SiOuo8K/8AI1P/ANcW/mK5b9sz/k23xb/1yg/9KI6ANb9mH/k3/wAGf9gxP5mvDf2lCT8WbzPa2hA/I17n+zH/AMkA8Gf9gxP5mvFP2oIGi+KkkpXCy2URU+uCwNd2A/iH3nhzJLOLPrF/oeXGvpf9kZR/wiOrnv8A2hz/AN+0r5or6M/ZDugdH1yyz8y3KS49mTH/ALLXdjV+6Z+i+IcW8mk10a/M6L9qzwDffET4NaloulEtqNtIl9aR/wDPV48/J9SrMB74r8wp4pIJXhmR45Y2KujDBUg4IIPQ1+yY6V8Mft2/Bs6Nq7fErw9aY06/kC6rFGOIZz0lx2V+/wDtfWvDP5+PDfgj8UvEXwr8Wx6zospltZCEvrF2/d3MfoR2Ydm7H8a/S74WePvDvxH8J2/iLw5dCWCT5ZomP7y3kxzG47Efkeor8lDXX/C/4leMfhtqk+oeEtVazkuI/LmjZBJFIOxKNwSOx7UAQ/Fo/wDF0fFBH/QVuf8A0Ya0/h74yawZNM1OQtak4jkPWM/4Vxep3t1qWoXOoX0zTXVzK0s0jdXZjkn8zUANXTqSpy5ono5XmmIyzERr4d2a/HyZ9IIyuodGDKRkEHIIpT715T8PfGTWDJpmpuWtScRyH/lmf8K9VVldQ6MGVhkEHIIr3MPiI1o+Z/RHD/EGHzrDqpB2kt12/wCAcd8Q/CY1hG1GyGL5V+Zf+eoA/nivOvB+qv4X8a6RrctsZW0u/humhJ2l/LcNt9s4r3fqK4vx94Pj1WN9Q09At6oyyDpL/wDXrkxeFv78D4vjPgz23NjcEve+1Hv5rzE/am+K2mfFvxvZa3pGm3dha2litsFuiu9m3FicKSAOcda8mtv+PmL/AHx/OkmjeKRo5FKupwwI6Utt/wAfEX++P515Z+NtNOzP2M0//jwt/wDrkv8AKp6g0/8A48Lf/rkv8hU9AhO9fDfxIVU8f68qfd+3y/zr7ikcKhY9hXwj4tuftnivV7kHIkvpiPpvNejly95n6f4XxbxlaXTlX5mXX2F+zuSfhNpGfSQfh5jV8e9q+y/gRb/ZvhToIwfnt/M/76Jb+tb5h/DR73ifJLAUl/e/Q8E/4KT/APImeEf+wjN/6LFfJvwR/wCSy+C/+w9Zf+j0r6y/4KUf8iZ4S/7CM3/osV8m/BH/AJLL4K/7D1l/6PSvHPxI/UH4q8fC7xV/2BLz/wBEPX5HZr9cfioM/C7xV/2Bbz/0Q9fkd3oA+pvjF/yYf8N/+wkn/oFxXzh4KJHjHRSOov4D/wCPivo/4xf8mH/Df/sJJ/6BcV84eCQW8Y6KB1N/B/6GKAPpD/gpD/yU3w5/2CD/AOjWrlf2B/8Ak4az/wCwddf+giuq/wCCkOf+FmeHP+wQf/RrVyv7A/8AycNZ/wDYOuv/AEEUAeQ/En/kofiP/sK3P/o1q+nv2b/+TK/id9bz/wBJo6+YfiT/AMlD8R/9hW5/9GtX09+zcM/sV/E7Href+k0dAHyDX3h4p+HPiP4m/sg+AdB8MJateRR29w3nzCNdgRwefXJFfB9foQvxTl+En7KPgTxHFoqau00EFsYWuPJABVjuztb+70xQB4b4W/ZN+LWm+J9K1G4h0fybW9hmk23wJ2q4Jxx6CtD/AIKP5/4Wb4bB7aN/7Weur0D9tS81XXdP0v8A4V7BF9suooN/9qk7d7hc48rnGa5T/go/z8TfDZ/6gv8A7WegD548A+L9f8C+JYPEfhm8Wz1O3V1jmMSSABlKt8rgjoT2rL1jULvVtVu9Uv5BLd3kzzzuFC7nY5Y4HA5Pau8/Zv8AAmlfEj4r6d4T1m5u7azuYpneS1ZRICkbMMFgR1HpXI+N9Lg0TxlrWjWryPBY381tG0hBYqjlQTgDnj0oA+0/+Cbn/JPfE3/YTT/0XX1ZXyn/AME3P+Se+Jv+wmn/AKLr6soA+YP+Cjn/ACSLQ/8AsNr/AOiZa+Jfhz/yUHw7/wBhO3/9GLX21/wUd/5JFof/AGG1/wDRMtfEvw4/5KD4d/7Cdv8A+jFoA/XLUP8AjwuP+ubfyNfjjJ99vrX7Hah/x4XH/XJv5Gvxxk++31oA6hviD4rPw4Hw8Oor/wAI4tx9pFr5EefM3bs78buvbNc9pP8AyFbT/run/oQr1iT4W6Gv7LKfFQXl/wD2u2p/ZPI3L5GzzNucbd2ce9eT6T/yFbT/AK7p/wChCgD7C/4KNf8AItfD7/t5/wDQIa+Ufh74luPB3jXSfFFrbRXU+mXK3CQyEhXI7Ejmvq7/AIKNf8i18Pv+3n/0CGvl74Q+G7Pxf8TfD/hnUJZ4bTUrxYJXhIDqpzyCQRn8KAPtX9mj9o3Xvit8QZPDmpeHdO0+BLJ7jzYJXZsqRxg9ua+mK8Y+DP7O/hD4V+LH8R6Hqus3Ny9u1uUu5I2TaxHPyoDnj1r2egD5W/Zg/wCTq/jD/wBd2/8AR7V9TTf6s18s/sv/APJ1Xxh/67t/6Pavqab/AFZoAr0UUUAFFFFABRRRQAUUUUAFFFFABVHVP9U1Xqo6p/qmoAwfCv8AyNT/APXFv5iuW/bM/wCTbfFn/XOD/wBKI66nwr/yNT/9cW/mK5b9s3/k23xZ/wBc7f8A9KI6ANj9mP8A5ID4M/7BifzNec/teacyapomqhflkjkgY+4II/rXo/7Mf/JAvBn/AGDE/mar/tLaG2r/AA1uLmJC02nSLcqAOdo4b9Dn8K6MLPlqo+i4Uxqweb0aknpez+eh8k16/wDsrawlj48udMlfauoWpCD1dDuH6bq8grV8IaxLoHijTtZhOGtLhZDjuufmH5Zr2q0OeDifvvEOB+v5ZVoLdrT1WqPu8VR8Q6Pp2v6JeaLq1pHd2F7C0NxC4yHRhgj/AOv2qfTrqK9sYLuBw8U0ayIw7gjIqwa+d20P5hcXF2Z+V/7RHwu1D4U/EC40SUSTaZPmfTLph/rYSehPTcvQ/ge9eb1+pv7RPwr074reAJ9HlEcOq2+ZtMumHMUuPuk/3W6H8+1fmBrul3+iaxd6Rqls9rfWczQzwuMMjqcEGgRRooooAUGu8+H3jFrF003UnLWpOI5D1j/+tXB0o4NXCbhLmiejleaYjLMQq9B2a/HyZ9IIyuodCGVhkEHIIpa8p+HvjFrBk0zU5N1qTiOQ9Yz/AIV6qjK6BlYMpGQR0Ir3KFeNaN+p/RHD3EGHzrDqpTdpLddv+AcZ4/8ACCarG2oWCBL1RlkA/wBaP8f515QkbxXqRyKVZZACDwRzX0XXIeNPB0erXEd9YhIrwOu8ZwHGev1rkxeEv78D4vjPgxVk8bgo+9vKPfzXmfpbYf8AHjb/APXJf5Cpu1V9OdGsLdkYOpiXBByDwKsV5Z+NNNOxh+PdUj0Xwdq2qOwX7PayOuT1bHA/E4r4YJZiWc7mY5Y+pr6V/as8SJa+HLTw1C486+kEsw9IkPH5sB+Rr5pr2MBBxp37n7h4a5c6OBniZLWb09F/wRVR5HEaAs7EKoHcnpX3f4RsF0vwxpmnoMLb2scYH0UCvjz4P6Kde+I+j2O3dGkwnl/3U+b+eK+11GFAFY5jLVRPC8T8ap4ijhl9lNv57HyX/wAFKP8AkTfCX/YRm/8ARYr5N+CP/JZfBX/Yesv/AEelfoZ+0p8HD8YdG0jTv7c/sn+zrh5t3keZv3LjHUYrybwT+x0fDfjLRfEI8b/aP7Mv4LzyvsW3zPLkD7c7uM4xmvNPyw+n/F+nyat4R1jSov8AWXlhNbpn1eNlH86/IS/tZ7K/uLK6heGe3laKWNxhkZTggjsQRX7H4+XFfPXx7/Zd8N/EXWJ/Emi3/wDwj+uXHzXBWLfb3L/32UYIb1I69TQB8w/EH4k+Gda/ZS8FeArO5lbXtM1Ay3cBhYLHGomAO4jBzvXpnvnFcH8BdDn8R/GXwnpEETyebqkDSbVztjRgzt9Aqk/hXuUP7FHjRrnZL4t0RIc/6wRSE/l/9evo39n/AOAXhf4SrJqFtNJquvTx+XLfzKF2J3SNR90E9T1PFAHgH/BSbTbtfFfhTV/Ib7I9jLbebj5fMWTdtz64bNeQfsoeNtB8AfGSx8QeJLh7bTltpoZJUjL7Cy8EhecZGOBX6L/EzwJ4d+Ifhafw74msvtFpIQyMp2yQuOjo3YivkvxR+xLrKXzt4b8ZWc1oT8iX0DJIPqVyD+QoA+V/F1/FqvirVtTgDCK7vZp03DB2s5Yfzr7U/ZK8K3l7+yJ4os5IXU6418bcEffXyVjBH/AkNYngD9ipotUiufGviqK4s0YM1pp8RUyc/dLt0H0Ga+vtF0uw0XSbXSdLtY7WytIlhghjGFRFGABQB+O0sbxStFIjI6EqysMEEdQa+g/iz8VfCviL9l3wT4G066lk1zT5E+2wNCyiIRq6g7iNpzuGME++K98+OH7Jnh7xrrdz4h8L6oPD2pXTGS4gaLfbSOTkuAMFSe+OM815RB+xP41a62TeLdEjhz/rBHIxx/u8fzoA8I+CGh3XiL4u+FdJtF3SS6pA546Ijh2P5Ka90/4KQj/i6Hhz/sDf+1nr6S+APwD8K/CYSX9tJJquuzJsk1CdQCinqkaj7oPc9TWL+0h+z1/wt/xRp2tHxL/ZX2Ky+y+X9m8zd87NnORj71AHyn+wt/ycdon/AF73X/oh68z+LP8AyVHxV/2GLr/0a1fb3wL/AGXj8MviPY+L/wDhLf7R+yxyp9n+ybN2+Nk67j0zmuZ8WfsanXfFGq62fHPkm/vJbny/sOdm9y2M7ucZoAu/8E3P+Se+Jv8AsJp/6Lr6sryj9m34QH4P+H9T0n+2/wC1RfXS3G/yfL2YXbjGTmvV6APmD/go7/ySLQ/+w2v/AKJlr4l+HH/JQfDv/YTt/wD0YtfpR+0f8Jz8XvCVjoP9s/2ULS+F35vk+Zuwjrtxkf3s/hXifh39jD+yPEGn6qPHRl+x3Uc+z7DjdsYNjO72oA+ttQ/48Lj/AK5N/I1+OMn32+tfsjcR+bBJFnG9SufTIr44P7EGTn/hPj/4Af8A2VAHIS/8o8Iv+w+f/Rxr5r0n/kK2n/XdP/QhX6IP+zsW/Z4T4Tf8JN93UPtn277N/t7tu3P65rzW1/Yk8i6imHj3Plur4+wdcHP96gCP/go1/wAi18Pv+3n/ANAhr5W+GXib/hDPH2i+Kvsf2z+zLpbjyN+zzMds4OPyr9Dv2jPgefi7p3h6z/t/+yho/m/N9n8zzd6oPUYxs/WvGv8Ahh8f9D9/5If/AGVAHVfCP9rFvH3xF0fwj/whQsP7SmMf2j7fv2YUnO3YM9PWvqEdK+X/AISfsnf8IF8RdH8XDxj9t/s2YyeR9j2eZlSMZ3HHWvqEdKAPlb9l7/k6j4w/9d2/9HtX1NN/qzXyz+y5/wAnT/GH/r4b/wBHtX1NN/qzQBXooooAKKKKACiiigAooooAKKKKACqOqf6pqvVR1T/VNQBg+Ff+Rqf/AK4t/MVyv7Zv/Jtviz/rnb/+lEddV4V/5Gp/+uLfzFcr+2d/ybb4s/652/8A6UR0Abf7Mn/JA/Bn/YLj/ma73U7SG+sLiyuUDwzxtG6nuCMGuC/Zl/5IF4M/7Bcf8zXopGTQnZ3Gm4u6PhLxlok/hvxRqGi3AO61mKqT/EnVT+IIrIr6O/al8GG7sIfF1jDma1XyrsKOTHnhvwJP4GvnEV9Bh6qqQTP6V4WzmObZdCrf3lpL1X+Z9K/su+NFv9HfwlfTf6VYrvtcnl4c9P8AgJP6ivb85r4J0DVr7QtZtdW02Yw3Vs4dGB6+oPsRwa+zPhp4y0/xp4bi1O1ZUnA23MGcmJ+4+noa83G0OWXOtmflXHfDksBini6K/dz/AAf/AATqjXyN+3d8GDqVo3xP8OWZa8t4wmsQxrzLGBhZ8DqVGAf9kD0r65BBplzDFcQSQTRpLFIpR0cZDKRggj0rhPz4/Gw0lez/ALWHwhn+F/j55bCF28OaqzTafJjiI5y0JPquePUY968YNABRRRQA4Gu8+HvjI2JXTNTctak4jkPWM/4VwVAPNXTqSpy5ono5XmmIyzEKvQlZr8fJn0ijq6h0YMrDII6EUteU/Dzxg1i6aZqTlrVjiOQ9Yz6fSvV3Vkco6srKcEMMEfUV7lCvGtG/U/ojh/iDD51h1UhpJbrqn/kew/Ar4ryeH5YfD3iGcvpLkLbzscm2PoT/AHP5fSvpW91KytNLl1Oe4jW0jiMrS7vl24znNfBGK6N/GviJ/Bg8Jvfu2miQMFP3go/5Z5/u55x/TisK+DU5Jo+U4i4ChjsVHEYS0bv3l+q8xPiP4nn8XeL73WpdwidtluhP3Ixwv+P41ztFavhHQrzxL4is9FsUJluZAC2OEX+Jj7AV2JKEfQ+8hChleDUVpCC/BHuv7J/hnybG+8VXEZ3Tn7PbE/3QfmI/Hj8DXvY6VmeG9ItdC0Sz0mxTZb2sQjQeuB1Puep+taY6V4Fep7SbkfzVneZSzPHVMTL7T09OgUUUZrI8oKKKKADFFFFABRRmjNABRRRQAUUZozQAUUZooAKKM0UAFFGaKACijIooAKKKM0AFFFFABRRRQAUUUUAfK37Lf/J0vxh/6+G/9HtX1NN/qzXyz+y1/wAnSfGH/r4b/wBHtX1NN/qzQBXooooAKKKKACiiigAooooAKKKKACqOqf6pqvVR1T/VNQBg+Ff+Rqf/AK4t/MVyn7Z//Jtniz/ct/8A0ojrq/Cv/I1P/wBcW/mK5T9s/wD5Nt8V/wC5b/8ApRHQBu/szf8AJA/Bn/YLj/rXohrzv9mb/kgfgz/sFx/1r0XFAEF9bQ3lpLa3EaywyoUdGGQwI5FfG/xg8C3PgjxK8KKzaZcsXs5e2O6H3H6jmvs7FYPjjwtpni3QJ9I1OLdG4zG4HzRP2ZT6iunDV3SlrsfTcLcQ1MlxfPvCWkl+vqj4Zrf8B+LNV8Ha9Hqmly+izQsfkmT0P9D2p/j/AMH6t4M1yTTdTjLRkk29wq/JMvqPf1Fc7Xte7Uj5M/oJPCZvhOk6c0fbHw58daJ400sXWnThbhAPPtXI8yI+47j0I4rrMg18D6Lqmo6NqMeo6XeS2l1EflkjOD9D6j2Ne/fD34/Ws6pZeMLb7NL0F7AuYz7svUfUZry6+ClF3hsfjXEPAWKwUnVwa56fb7S+XU9X+I/grQPH/hO78N+I7MXFncDgjh4n/hdD2YetfnR8ePgJ4x+F2ozTvbS6r4eZv3GpwRkqB2WUD7jfoexr9K9G1nS9YtFvNLv7e7gfo8UgYH8qtzww3EMkFxFHLFIpV0dQysD1BB6iuFprc/PpQlB8slZn42UV+l3j/wDZj+E/i6eW7/sWTRryQktNpsnlAk9ynK/oK8yv/wBiLw60pNl431WOPssttG5H4jFIk+H8VZ0zT77U76Kx060nvLqVgscMEZd2PoAOTX3XoH7FngK0lSTV/EWt6kAfmjUpCp/EAn9a9w+Hvwz8CfD+32eFvDtlYSEYe5275m7cyNlv6UAfOv7Lv7Lz6TeWvjL4k20bXkREtlo7EMIm6h5uxYdk6DvzwPVfjx8K4NdtpvEmhpHBqkSFp4/urcKP5MPXvXYeN/ib4S8JI8d5frcXi9LW3IeTPv2X8a+dPiV8WPEXjHfaITpultx9mif5nH+23f6Diu3C0avNzR0Pt+Eclzipio4nC3hFbyezXa3U8+PB7j1pKKO9eyf0CnZaiqCW2gEknAAGc19Ufs8fD4+GdFOt6pDt1a+QfKw5gj6hfYnqa5b4AfChxJB4r8S2xXGHsbRxz7SMP5D8a+gwuBxivLxmJT9yJ+LcdcWRxbeAwkvcXxNdfJeQopaMUV5p+YBXxN+1v8cviN4M+M974e8K+ITYadbWsB8pYI3+dk3MSWBPevtmvyy/ai1M6t8ffF90X3KuoNCnPRUAXH6UAbH/AA038av+hxf/AMBYv/ia+1/2R/HGr+P/AIM2mta9fG91WK7ntrmbaF3FW3LwOOFdR+FfmzqmkTWOj6XqEmduopI8YI7K23+ea+0/+Cbeqed4G8UaOX5tdQinC/8AXSMg/wDosUAee/tHfHr4qeFPjT4k8P6F4me006zuFSCEW8bbAUU4yVJPJNcBF+0/8a0IYeL92OzWcJ/9lqh+13/ycX4v/wCvtf8A0Wldr+x94Z8P+JvB3xUt9e021vEh0eJ4ZJYwXgbbOdyN1U5AOR6CgDY+Ff7YPjSz8S2sHj1bPVNGmdY55obdYZrcE48wbcBsdSCOexFdx+2d8YvHXgfxnoVt4M8QmzsL3TBckJEjiQljhssD2xXxLmv0p8JfCnwP8Sfhd4G1jxpoY1C/h0C1iSRpXUhfLXjg0AfG/wDw038av+hxf/wFi/8AiaP+Gm/jV/0OL/8AgLF/8TXIfHTRdN8O/GDxVoWj24ttPsdSlht4gxOxAeBk817b+wz8MPBPxEsvFcni/Rl1FrGS1FuTKy7A4l3dCOu0flQBb8ffG34saX8GPh94rsvFTx3Wrm+ivG+zxnzGikXacbcD5Wxx6VN+y58d/iZ4u+NuieHfEniRr3TrwTK8JgjXJWJmHKqD/DXS/t0+AtE8KfBHwtb+HLIWenaXqzxRwhiwXz0ZicnnrHXzt+yte/YP2hfBtxnGdQ8r/vtGT/2agD3H9rf47fEHwh8Zbvw74R8QGwsbO0gEkQhjf96ylycsCejL+VU/2Wvjz8SfFnxs0bQPFHiRr3TLxZkeEwRruYRsV5Cg9QK8Z/anvxqX7QfjO5ByF1EwD/tmqx/+y1D+zHdGz+P3guYHAOqRofo3y/1oA96/a5+OfxE8GfGW78O+FPEBsLC1tIC0Qgjf52TcTlgT3FdF+xT8U/iH8QfFviBvF/iM3umaZp6yGNoY0Cu78NlQDwEb86+a/wBqrUH1H9oPxjK5z5WoNApz2QBR/KvTf2U7Waw+AHxm8SQu0bnSWtUcHBVlhkbI/wC+xQAfHn9qzxdrevXmlfD+/bRdCgkMcV3Cv+k3QBx5m4/cU9gMHHX28ot/jR8XrOaO7Tx74iBY5UyXTMr4PoeCK87zzX05+0np9lbfstfB24gtoo5TaruZUAJ3wh25925PvQB63+yT+0Zf/EHVj4M8ZrAuueU0lneRJsW6CjLKyjgOBzkYBAPGRzzP7Zvxi+IngH4o2mj+FPEDWFlJpkczRCFHy5dgTlgT2FfNv7OlzJa/HXwXNE5Rv7YgUkHqC4BH5GvVP+CiH/Ja7Ef9QeL/ANDegDkE/ad+NanP/CYMfrZw/wDxNdP4O/a++KOl6rbya++n67YKwE0D2yQuy99roBhvqCPasr9h3RdI1/42PpuuabaajZSaRclobiIOhOU5we/J5615D42s7bTvGWt6fZrttrXUbiGFc5wiyMq/oBQB+k3xX+IMkn7NupfETwXftC8unJdWU5QFk3MAQQeMjkEeor4j/wCGm/jV/wBDi/8A4CQ//E17j4Tmmm/4JzagJiSI4blI8/3ftRP8ya+K6APvL9qD4zeKPBXwo8CPoGrfZvEGtQR3VzcCNGPliEbvlIx8zuP++a83/Zt+MPxl+Ifxh0Xw9eeK5JtO3tc3yi2iGYIxlhkLnk7V/GvLP2mvFP8AwkPjDR7CKRmt9E0KysFU9A4iVpMf8Cb9K99/4Jw+Dwlj4h8cXEQ3Suun2rFeQF+aQg+5Kj8KAPsQUUCigD5W/ZZ/5Oi+MJ/6eD/6Pavqab/Vmvln9lj/AJOg+MJ/6eT/AOj3r6mm/wBWaAK9FFFABRRRQAUUUUAFFFFABRRRQAVR1T/VNV6qOqf6pqAMHwr/AMjU/wD1xb+YrlP20P8Ak23xX/uW/wD6UR11fhX/AJGp/wDri38xXKftof8AJtniv/ct/wD0ojoA3f2aP+SCeDP+wXH/AFr0WvO/2aP+SC+DP+wXH/WvRKACkbmloxQBg+MvC2keK9Hk0zV7ZZY25Rx96NuzKexr5T+J/wAMdd8E3LzMjX2lE/u7tF+6PRx/CffpX2ViobqCK4haGeJJY3GGVxkEe4rpoYmVJ+R9Lw/xRi8lqe4+aD3i/wBOzPgCivpj4h/AbS9TeS+8LTLpl0csbZxmBj7d1/Dj2rwjxZ4K8T+F5mTWNJnijBwJkXfG3uGH9a9aliYVNmftuTcW5dmsUoT5Z/yvR/8ABMrSdV1PSLn7Tpd/c2Uv96CQqT9cdfxr0DQ/jj4807atxdW2ooo6XEWGP/Alx/KvMxg4IORRWkqUJ7o9LGZJl2P1r0oy87a/ee7Wf7R2pKB9s8NWzHuYpyP5irMn7SD7f3fhf5sfxXHH8q8AorH6nR7HiS4DyRu/svxf+Z7Pqf7Q3iedGWy0fTrQno5ZpCPw4FcL4i+JHjbXgUv9euViPWK3PlL/AOO8/rXJUVpHD047I9HB8LZTg3zU6Cv56/mHqfXr70U+3hmuJlgtoZJpW+7HGpZj+Ar1DwN8EPFOuuk+qqNGsjyTKMysPZR0/E1U6kaa95nVmGcYDLKfNXqKK7dfuPM7Czu7+8jsrG3lubmVtqRRruZj9BX0Z8HfgrFpbQ634sjjuL4YeGz+9HCfVv7zfoK9F8B+APDng21CaVZg3BGJLqX5pX/HsPYYFdYBXl4jGufuw2Px7iXjyvmKdDCXhTe76v8AyQ1VCjAp4oxRXAfngUUUUAR3Eght5JT0RSx/AZr8hfHOoHVvGmuapu3fa9QnmB9mkYj9DX6u/ErV49A+HviHWpBlLHTZ5yP92MmvyJyScnkmgD2P456INN+EPwjuhEEa40e4MhA+8TOXB/JhXo//AATf1RYPiH4j0l5tv2vTFkjTP3mSQf0Y15H8WfiwnjvwJ4Q8Ljw5Hpo8NWwt1uFuTIZxsVSSu0beVz1PWt/9iHVE039onQxI2BdxT2o56lozj+VAGT+13/ycX4v/AOvpP/RaVwnhvxd4l8O6Xq+maHq1xYWeswi31COLH7+MbsKTjIHzN0I613f7Xn/Jxfi//r6T/wBFpXoP7FWmWWr+DPi3ZX9tFPDJokYIdQcfLccj0PvQB4v8JvC2g+LvFdrpGv8Ai608NW80qJ508TMHycYBHCn0LYHrX6taDp9rpOiWOlWS7bWyt47eEZzhEUKv6AV+OoOK/Wb4JXk+ofB/whe3MjSTTaNas7sclj5a5J96APzd/aY/5L/43/7DE386+jv+CaP/ACDvHP8A12sv5T184/tMf8l/8b/9hib+dfR3/BNH/kHeOf8ArtZfynoA9N/bv08337O+pzBSfsV7bXH0/ebP/alfBnwZuDafF3wfcBtuzXLPJ9vOQH9K/SP9p+wXUf2fvG1uwyE0qWcfWPEg/wDQK/LzQr5tM1uw1JM7rS5jnXHXKMG/pQBsfECeXXPidr9xFmSW+1i4aMd2LzNj+Yq38KZZdF+L/hqSYbJbXWbdXHoRKAaPhdZzeIfi/wCHbWJd0l5rMDEe3mhm/QGr3xVt/wDhFvj34hjCFF0/xDLIg/2FmLKfyxQBk/Fi/wD7U+J/ifUM58/Vbh//ACI1fTf7P+nm1/Yd+I18RxeR3rD32xKv9K+RtWuftuq3d5z+/neT/vpif6190/DrTPsH/BPvVdo/4+dEv7k/8CL/AOFAHwaetfU37Tn/ACal8HP+vWH/ANJhXyz3r6m/ac/5NS+Dn/XpD/6TCgDw/wCAn/JavBv/AGGbb/0YK9d/4KIf8lrsf+wPF/6G9eR/AFd3xt8GKOp1m2/9GCvXf+CiP/Ja7H/sDxf+hvQB4P4L8WeI/Burtq/hjVJtMvmhaAzxBS2xsbhyDjoOaZ4ZsLHW9fjtta8QQ6NDO2ZL65ieVVJPJYLlj9a9n/YGggufjwYbmGOaJtHuQUdQQeU7GvGfHlrBYeONesrWMRwW+pXEUSDoqrKwA/ACgD74+KHhnSfB/wCxRqXh7Qr5NQ0+20lWiu0IIuC8gdpBjjDFiR9a/O0cHNfavha8nvP+CdGoefI8hgguIULHOFW5OB9ADivikUASTyyzymWaRpJG6sxyTX6a/scR6XH+zv4X/svG14pGuDxkzeY2/OPw/DFfnj8VfDh8L+MJNPWExQS2tvdW49Y5YlcH9TX1z/wTj8VfavCfiDwhK5L2Fyt5CD2SQYb/AMeX9aAPrSiig0AfK37K3/Jz3xiP/Tyf/R719TTf6s18tfsq/wDJznxi/wCvk/8Ao96+pZv9WaAK9FFFABRRRQAUUUUAFFFFABRRRQAVR1T/AFTVeqjqn+qagDB8K/8AI1P/ANcW/mK5P9tH/k2zxX/u2/8A6UR11nhX/kan/wCuLfzFcl+2l/ybZ4q/3bb/ANKI6AOg/Zp/5IL4M/7Bcf8AWvRK87/Zp/5IL4M/7Bcf9a9EoAKKKKACjFFFACEVHPDFMhjmiSRGGCrLkGpaKFoCdtjgvEnwk8C627SzaNHbTt/y1tWMRz6kDg/iK4DVf2crJsnS/EdzDzwtxAsn6jbXvlFbxxNWOzPcwfEmaYNWo15Jdr3X4nzFdfs7+J0Y/Z9Z0uUdtwdT/I1Av7PXjAnDajpCj/fkP/stfUlFa/Xqp664+ztK3tF9yPm7T/2ctUdgdQ8SWsS9xDbs5/MkV1+hfs/+ErN9+pXN/qbf3Xk8tPyUA/rXsVFRLF1X1OLE8YZziVaVdpeVl+RieHvCnh3QIhHpGj2dpgY3JGNx/HrWzjGOKdRXO5N7nzlSrOrLmm235iUClopEBRRRQAUUUUAeUftcaouk/s8eLp2IBntBaj3MrrH/AOzV+X45Nfrp8RPBegePvDEvhzxLbS3OmzSJI8ccrRklDuXleeteX/8ADKPwVz/yL17/AODGX/GgD5f+PPwM8P8AgD4LeFvGmmX2qT3+qC3+2R3EiNEhkhDnaAgI5yOSeK8t+B2qf2L8YfCWpZ2iHVoAT6BnCn+dfpp48+G3hPxv4Rs/CviGxluNKs2jaGJJ2jKlF2r8w56GuBtv2WPg1bXMVzDoF6ksTrIjDUZuGByD19aAPi79rv8A5OL8Xn/p6T/0Wlem/sJf8i38V/8AsCxf+g3FfS/jD9nT4V+LfEl54h1zRbqfULxg00i30ihiFCjgHA4ArX+HvwW8AeArXWbbw1plxbR6zALe9D3Tyb0AbAGTx99ulAH5W1+rv7P3/JEPBf8A2Bbb/wBFiuG/4ZS+Cv8A0L17/wCDGX/GvYfDWj2Hh3w/Y6FpcTRWNhAlvbozFiqKMAEnk8UAfl9+0x/yX/xv/wBhib+dfR3/AATR/wCQd45/67WX8p69l8Vfs3fCfxP4jv8AxBrGh3c2oahO09xIt9IoZ2PJwDgV1Hwq+Ffgz4Yx6hH4Q0+azXUDGbgSXDy7im7bjcePvGgDoPGunR6v4O1nSphujvLCeBh6hkYH+dfkARg4PWv2VkRZI2RhkMCD9DXiEv7KvwXlmeV/D13udixxqEoGTz60AfHP7G2lPqv7RPhnZ0tJJLp+OyI39SK0f25tJfS/2itZnKBY9Rt7e7jwOCDEqMf++kavtj4b/Ar4b/D7xIPEPhfSLi11AQtCJJLuSQBGxkYY47VY+J/wV+H3xJ1u31jxZpM13e29uLaN47l4v3YYsAQpGeWP50AfldX6ieBPBsd9+y/p3grf5K6h4a+zb/7pmhJz+b5rnz+yj8Ff+hevP/BjL/jXtWmWVtp2m22nWibLa1hSGJc52oqhVH5AUAfkD4j0XUvD2u3uiaxaSWl/ZTNDPC45VgcfiPQ9xXe/Ev4ry+Mvhb4K8ENpItB4agMT3HnbvtBC7VIXA24Xryea/Qb4q/Bj4ffEl1uPEuiq18g2re27GKfA6AsPvD2Oa80s/wBjj4VQXQmnudfuYs/6l7pVX6ZVQf1oA+YP2NPBWo+K/jho19BDILDRJhf3c+35U2copPqzYH5ntXVf8FEP+S12P/YHi/8AQ3r7l8DeDfDPgnRE0fwvpFtptmpyViXl2xjczdWPua5T4mfBD4d/EXX49b8VaVcXd7HAsCul28YCAkgYUgdzQB8b/wDBP3/kvw/7BFz/ADSvGviZ/wAlH8Tf9he7/wDRz1+lHw4+BXw4+H3iQeIfC+k3NrqAgeDfJeSSDY2MjDHHYViap+y/8HtT1S71K80C8e5u53nmYahKAXdizHGeOSaAPH/BH/KOnV/pdf8ApTXxjX6u2Hwo8FWXwxn+G9vp86eHLjf5kH2hy53NuPz5z1964c/so/BXH/IvXn/gxm/xoA+ZP2zvDv2Sz+HXieNMLqPhy3t5Gx1eJFx/466/lWB+xX4q/wCEY+PmjxyuVttWV9Ply2BlxlD7ncoH4195eO/hP4I8b+F9K8N+IdMkudP0nb9jVZ2RowqbANwOTxj8q4/Tv2Xvg/puo2uo2WiX0N1azJPDIuoy5R1IZT17ECgD2oUppFGAB6UtAHyv+yp/yc38Yj/08/8Atd6+pZv9Wa+Wv2VP+TmvjF/18/8Atd6+pZv9WaAK9FFFABRRRQAUUUUAFFFFABRRRQAVS1P/AFTVdqpqCFojQBz3hT/ka3/65N/MVF8fPBd58QvhNrnhHT7qK1u76JDDJKDs3pIrgNjoCVxntmrmhxpa+IDNMwRWQqGJwK6j7dZf8/cH/fwUAfJHh34a/tbaBodnoukeM9CtbCziEVvCLhSEUdBkw5q//wAIZ+2P/wBD5of/AH/X/wCM19UfbrL/AJ+4P+/go+3WX/P3B/38FAHyv/whv7Y//Q96H/3/AE/+M0f8Ib+2P/0Peh/9/wBP/jNfVH26y/5+4P8Av4KPt1l/z9wf9/BQB8r/APCHftj/APQ9aH/3/T/4zR/wh37Y/wD0PWh/9/k/+M19UfbrL/n7g/7+Cj7dZf8AP3B/38FAHyx/wh/7Y/8A0POh/wDf9P8A4zSf8If+2P8A9Dzof/f5P/jNfVH26y/5+4P+/go+3WX/AD9wf9/BQB8sf8If+2P/ANDxof8A3+T/AOM0f8Ih+2P/ANDxoX/f5P8A4zX1P9usv+fuD/v4KPt1l/z9wf8AfwUAfLH/AAiP7ZH/AEO+hf8Af5P/AIzR/wAIl+2P/wBDtoX/AH+T/wCM19T/AG6y/wCfuD/v4KPt1l/z9wf9/BQB8s/8Il+2P/0Ouhf9/k/+M0f8In+2R/0Oug/9/k/+NV9TfbrL/n7g/wC/go+3WX/P3B/38FAHyz/wif7ZH/Q6aD/3+T/41R/win7Y/wD0Omg/9/k/+NV9TfbrL/n7g/7+Cj7dZf8AP3B/38FAHy1/win7Y/8A0Omgf9/U/wDjVH/CKftkf9DnoH/f5P8A41X1L9usv+fuD/v4KPt1l/z9wf8AfwUAfLX/AAin7ZH/AEOWgf8Af5P/AI1S/wDCK/tkf9DloH/f5P8A41X1J9usv+fuD/v4KPt1l/z9wf8AfwUAfLf/AAiv7ZH/AEOWgf8Af5P/AI1Sf8Ir+2R/0OOgf9/k/wDjVfUv26y/5+4P+/go+3WX/P3B/wB/BQB8tf8ACK/tj/8AQ46B/wB/U/8AjVH/AAi37Y//AEOOgf8Af1P/AI1X1L9usv8An7g/7+Cj7dZf8/cH/fwUAfLf/CLftkf9DjoH/f1P/jVH/CLftj/9DhoH/f1P/jVfUn26y/5+4P8Av4KPt1l/z9wf9/BQB8t/8Iv+2P8A9Dh4f/7+p/8AGqP+EX/bI/6G/wAP/wDf1P8A41X1J9usv+fuD/v4KPt1l/z9wf8AfwUAfLf/AAi/7ZH/AEN/h/8A7+p/8ao/4Rj9sj/obvD/AP39T/41X1J9usv+fuD/AL+Cj7dZf8/cH/fwUAfLf/CM/tkf9Db4f/7+p/8AGqP+Ea/bI/6G3w//AN/U/wDjVfUn26y/5+4P+/go+3WX/P3B/wB/BQB8uf8ACNftkf8AQ2eH/wDv6n/xqj/hGv2yP+hs8Pf9/U/+NV9R/brL/n7g/wC/go+3WX/P3B/38FAHy5/wjf7ZH/Q1+Hv+/if/ABqj/hG/2yP+hr8Pf9/U/wDjdfUf26y/5+4P+/go+3WX/P3B/wB/BQB8uf8ACOftkf8AQ1eHv+/if/G6P+Ec/bI/6Grw9/38T/43X1H9usv+fuD/AL+Cj7dZf8/cH/fwUAfLg8O/tkf9DT4e/wC/if8Axul/4R39sj/oafDv/fxP/jdfUX26y/5+4P8Av4KPt1l/z9wf9/BQB8u/8I9+2R/0NHh3/v4n/wAbpf8AhHv2yP8AoaPDv/fxP/jdfUP26y/5+4P+/go+3WX/AD9wf9/BQB8u/wDCP/tkf9DP4d/7+J/8bo/4R/8AbI/6Gbw7/wB/E/8AjdfUX26y/wCfuD/v4KPt1l/z9wf9/BQB8u/8I/8Atkf9DN4d/wC/if8AxulGgftkf9DN4d/7+J/8br6h+3WX/P3B/wB/BR9usv8An7g/7+CgD5e/sD9sj/oZvDn/AH2n/wAbo/sD9sj/AKGXw5/38T/43X1D9usv+fuD/v4KPt1l/wA/cH/fwUAfL39g/tkf9DL4c/77T/43S/2D+2R/0Mvhz/vtP/jdfUH26y/5+4P+/go+3Wf/AD9wf9/BQB4B+yx8KfiB4J8aeLfFXj2502W810IT9llLl33szMflAA5HFfQkv+qNMW7tm+7cRH6OKdI6NGdrA/Q0AQUUUUAFFFFABRRRQAUUUUAFFFFABTXXcKdRQBSlskcklRzUJ0yL+6PyrTooAy/7Mi/u/pR/ZkX939K1KKAMv+zIv7v6Uf2ZF/d/StSigDL/ALMi/u/pR/ZkX939K1KKAMv+zIv7v6Uf2ZF/d/StSigDL/syL+7+lH9mRf3f0rUooAy/7Mi/u/pR/ZkX939K1KKAMv8AsyL+7+lH9mRf3f0rUooAy/7Mi/u/pR/ZkX939K1KKAMv+zIv7v6Uf2ZF/d/StSigDL/syL+7+lH9mRf3f0rUooAy/wCzIv7v6Uf2ZF/d/StSigDL/syL+7+lH9mRf3f0rUooAy/7Mi/u/pR/ZkX939K1KKAMv+zIv7v6Uf2ZF/d/StSigDL/ALMi/u/pR/ZkX939K1KKAMv+zIv7v6Uf2ZF/d/StSigDL/syL+7+lH9mRf3f0rUooAy/7Mi/u/pR/ZkX939K1KKAMv8AsyL+7+lH9mRf3f0rUooAy/7Mi/u/pR/ZkX939K1KKAMv+zIv7v6Uf2ZF/d/StSigDL/syL+7+lH9mRf3f0rUooAy/wCzIv7v6Uf2ZF/d/StSigDL/syL+7+lH9mRf3f0rUooAy/7Mi/u/pR/ZkX90flWpRQBShsUTkKKtooUcU6igAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q==' style='display:block;margin:auto;max-width:100%;max-height:260px;border-radius:10px;background:#fff'>"}, {"level": 4, "tag": "SIGNS & NOTICES · Question 30", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "group": "Signs & Notices", "question": "What does the notice say?", "options": ["The trip is only for adults.", "The trip includes outdoor activities and food.", "The trip is only for local residents.", "No sign-up is needed for this trip."], "correct": 1, "explanation": "The notice says the trip includes outdoor activities and local food.", "notice": "<div style='background:#fffbe6;color:#111;border:4px double #333;border-radius:10px;padding:16px 22px;text-align:center;font:700 1.25rem Georgia,serif;max-width:520px;margin:auto'>Countryside Adventure Trip<br><span style=\"font-size:1rem;font-weight:600\">Join us for a weekend trip to the countryside! Enjoy fresh air, outdoor activities, and local food. Sign up by Thursday. Open to all ages.<\/span><\/div>"}, {"level": 4, "tag": "READING · Question 31", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "group": "Reading", "question": "What is the main idea of this passage?", "options": ["Understanding Australian customs helps newcomers feel enjoyable.", "Australians prefer to avoid formal greetings and family gatherings.", "Learning formal greetings is important to fit in with Australians.", "Australians only enjoy social events like parties and barbecues."], "correct": 0, "explanation": "The text explains Australian customs for newcomers.", "passage": "If you want to make Australia your home, it helps to gain some perspective and understanding of the Australian way of life as it will open up a whole world of exciting new possibilities and experiences.\nAussies tend to be casual and relaxed and do not like formal greetings very much. When meeting for the first time, generally Australians shake hands, smile, and introduce themselves with their first names. They love their laid-back lifestyle and take their time with family and friends very seriously. Picnics, family barbeques, parties, a day at the beach, and gatherings at the park are all essential to the Australian way of life. \nGiving and exchanging gifts with family, friends, neighbours, and workmates on birthdays and Christmas is common. If you have been invited to someone’s home for a meal, it is polite to bring a bottle of wine or a box of chocolates for the hosts. Please be punctual as it is impolite if you are late by more than 15 minutes. If your delay is unavoidable, contact and inform your host ahead of time."}, {"level": 4, "tag": "READING · Question 32", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "group": "Reading", "question": "The word “perspective” in the passage is CLOSEST in meaning to:", "options": ["reaction", "chance", "skill", "insight"], "correct": 3, "explanation": "perspective ≈ insight.", "passage": "If you want to make Australia your home, it helps to gain some perspective and understanding of the Australian way of life as it will open up a whole world of exciting new possibilities and experiences.\nAussies tend to be casual and relaxed and do not like formal greetings very much. When meeting for the first time, generally Australians shake hands, smile, and introduce themselves with their first names. They love their laid-back lifestyle and take their time with family and friends very seriously. Picnics, family barbeques, parties, a day at the beach, and gatherings at the park are all essential to the Australian way of life. \nGiving and exchanging gifts with family, friends, neighbours, and workmates on birthdays and Christmas is common. If you have been invited to someone’s home for a meal, it is polite to bring a bottle of wine or a box of chocolates for the hosts. Please be punctual as it is impolite if you are late by more than 15 minutes. If your delay is unavoidable, contact and inform your host ahead of time.", "target": "perspective"}, {"level": 4, "tag": "READING · Question 33", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "group": "Reading", "question": "The word “polite” in the passage is OPPOSITE in meaning to:", "options": ["formal", "disrespectful", "friendly", "courteous"], "correct": 1, "explanation": "polite ↔ disrespectful (impolite).", "passage": "If you want to make Australia your home, it helps to gain some perspective and understanding of the Australian way of life as it will open up a whole world of exciting new possibilities and experiences.\nAussies tend to be casual and relaxed and do not like formal greetings very much. When meeting for the first time, generally Australians shake hands, smile, and introduce themselves with their first names. They love their laid-back lifestyle and take their time with family and friends very seriously. Picnics, family barbeques, parties, a day at the beach, and gatherings at the park are all essential to the Australian way of life. \nGiving and exchanging gifts with family, friends, neighbours, and workmates on birthdays and Christmas is common. If you have been invited to someone’s home for a meal, it is polite to bring a bottle of wine or a box of chocolates for the hosts. Please be punctual as it is impolite if you are late by more than 15 minutes. If your delay is unavoidable, contact and inform your host ahead of time.", "target": "polite"}, {"level": 4, "tag": "READING · Question 34", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "group": "Reading", "question": "What does the word they in the passage refer to?", "options": ["names", "family and friends", "Australians", "gatherings"], "correct": 2, "explanation": "“They” = Aussies (Australians).", "passage": "If you want to make Australia your home, it helps to gain some perspective and understanding of the Australian way of life as it will open up a whole world of exciting new possibilities and experiences.\nAussies tend to be casual and relaxed and do not like formal greetings very much. When meeting for the first time, generally Australians shake hands, smile, and introduce themselves with their first names. They love their laid-back lifestyle and take their time with family and friends very seriously. Picnics, family barbeques, parties, a day at the beach, and gatherings at the park are all essential to the Australian way of life. \nGiving and exchanging gifts with family, friends, neighbours, and workmates on birthdays and Christmas is common. If you have been invited to someone’s home for a meal, it is polite to bring a bottle of wine or a box of chocolates for the hosts. Please be punctual as it is impolite if you are late by more than 15 minutes. If your delay is unavoidable, contact and inform your host ahead of time.", "target": "They", "targetIn": "They love their laid-back lifestyle and take their time with family and friends very seriously."}, {"level": 4, "tag": "READING · Question 35", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "group": "Reading", "question": "Which of the following is FALSE according to the passage?", "options": ["Australians prefer casual greetings.", "Australians enjoy family picnics.", "Australians dislike exchanging gifts.", "Australians value social gatherings."], "correct": 2, "explanation": "Australians do exchange gifts, so C is false.", "passage": "If you want to make Australia your home, it helps to gain some perspective and understanding of the Australian way of life as it will open up a whole world of exciting new possibilities and experiences.\nAussies tend to be casual and relaxed and do not like formal greetings very much. When meeting for the first time, generally Australians shake hands, smile, and introduce themselves with their first names. They love their laid-back lifestyle and take their time with family and friends very seriously. Picnics, family barbeques, parties, a day at the beach, and gatherings at the park are all essential to the Australian way of life. \nGiving and exchanging gifts with family, friends, neighbours, and workmates on birthdays and Christmas is common. If you have been invited to someone’s home for a meal, it is polite to bring a bottle of wine or a box of chocolates for the hosts. Please be punctual as it is impolite if you are late by more than 15 minutes. If your delay is unavoidable, contact and inform your host ahead of time."}, {"level": 4, "tag": "READING · Question 36", "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.", "group": "Reading", "question": "According to the passage, what should you bring to an Australian home?", "options": ["a bouquet of flowers or some wine", "a bottle of wine or some chocolates", "a small gift like a book or card", "a plate of food or some flowers"], "correct": 1, "explanation": "Bring a bottle of wine or a box of chocolates.", "passage": "If you want to make Australia your home, it helps to gain some perspective and understanding of the Australian way of life as it will open up a whole world of exciting new possibilities and experiences.\nAussies tend to be casual and relaxed and do not like formal greetings very much. When meeting for the first time, generally Australians shake hands, smile, and introduce themselves with their first names. They love their laid-back lifestyle and take their time with family and friends very seriously. Picnics, family barbeques, parties, a day at the beach, and gatherings at the park are all essential to the Australian way of life. \nGiving and exchanging gifts with family, friends, neighbours, and workmates on birthdays and Christmas is common. If you have been invited to someone’s home for a meal, it is polite to bring a bottle of wine or a box of chocolates for the hosts. Please be punctual as it is impolite if you are late by more than 15 minutes. If your delay is unavoidable, contact and inform your host ahead of time."}, {"level": 4, "tag": "MISSING PHRASES · Question 37", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "group": "Missing Phrases", "question": "Question 37. Choose the phrase that fits blank (37).", "options": ["have the opportunity to take part in their festivals and daily activities", "a form of folk music accompanied by a handmade lute", "The Tay people are also skilled in making traditional clothing", "They also raise livestock such as pigs, chickens, and cattle"], "correct": 3, "explanation": "Farming is their livelihood; they also raise livestock.", "passage": "Removed phrases:\nA. have the opportunity to take part in their festivals and daily activities\nB. a form of folk music accompanied by a handmade lute\nC. The Tay people are also skilled in making traditional clothing\nD. They also raise livestock such as pigs, chickens, and cattle\n\nThe Tay Ethnic Group in Vietnam\nThe Tay people are one of the largest ethnic groups in Vietnam, mainly living in the northern provinces such as Cao Bang, Lang Son, and Bac Kan. Their villages are often located in valleys or near rivers, surrounded by rice fields and green mountains. Farming is their primary livelihood, with rice being their main crop. (37) _____, which contribute significantly to their daily life.\nThe Tay are known for their rich culture, which includes traditional songs, dances, and festivals. One of their most famous cultural practices is singing Then, (38) _____. This music often reflects their love for nature and their spiritual beliefs. (39) _____. Their garments, typically made of cotton, are dyed with natural colors like indigo and decorated with simple but elegant patterns.\nIf you are interested in learning more about Vietnam’s cultural diversity, visiting a Tay village will be a fascinating experience. You will not only see their traditional lifestyle but also (40) _____, gaining a deeper understanding of their heritage.", "highlight": "(37)", "noShuffle": true}, {"level": 4, "tag": "MISSING PHRASES · Question 38", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "group": "Missing Phrases", "question": "Question 38. Choose the phrase that fits blank (38).", "options": ["have the opportunity to take part in their festivals and daily activities", "a form of folk music accompanied by a handmade lute", "The Tay people are also skilled in making traditional clothing", "They also raise livestock such as pigs, chickens, and cattle"], "correct": 1, "explanation": "singing Then: a form of folk music.", "passage": "Removed phrases:\nA. have the opportunity to take part in their festivals and daily activities\nB. a form of folk music accompanied by a handmade lute\nC. The Tay people are also skilled in making traditional clothing\nD. They also raise livestock such as pigs, chickens, and cattle\n\nThe Tay Ethnic Group in Vietnam\nThe Tay people are one of the largest ethnic groups in Vietnam, mainly living in the northern provinces such as Cao Bang, Lang Son, and Bac Kan. Their villages are often located in valleys or near rivers, surrounded by rice fields and green mountains. Farming is their primary livelihood, with rice being their main crop. (37) _____, which contribute significantly to their daily life.\nThe Tay are known for their rich culture, which includes traditional songs, dances, and festivals. One of their most famous cultural practices is singing Then, (38) _____. This music often reflects their love for nature and their spiritual beliefs. (39) _____. Their garments, typically made of cotton, are dyed with natural colors like indigo and decorated with simple but elegant patterns.\nIf you are interested in learning more about Vietnam’s cultural diversity, visiting a Tay village will be a fascinating experience. You will not only see their traditional lifestyle but also (40) _____, gaining a deeper understanding of their heritage.", "highlight": "(38)", "noShuffle": true}, {"level": 4, "tag": "MISSING PHRASES · Question 39", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "group": "Missing Phrases", "question": "Question 39. Choose the phrase that fits blank (39).", "options": ["have the opportunity to take part in their festivals and daily activities", "a form of folk music accompanied by a handmade lute", "The Tay people are also skilled in making traditional clothing", "They also raise livestock such as pigs, chickens, and cattle"], "correct": 2, "explanation": "Next lines describe their garments.", "passage": "Removed phrases:\nA. have the opportunity to take part in their festivals and daily activities\nB. a form of folk music accompanied by a handmade lute\nC. The Tay people are also skilled in making traditional clothing\nD. They also raise livestock such as pigs, chickens, and cattle\n\nThe Tay Ethnic Group in Vietnam\nThe Tay people are one of the largest ethnic groups in Vietnam, mainly living in the northern provinces such as Cao Bang, Lang Son, and Bac Kan. Their villages are often located in valleys or near rivers, surrounded by rice fields and green mountains. Farming is their primary livelihood, with rice being their main crop. (37) _____, which contribute significantly to their daily life.\nThe Tay are known for their rich culture, which includes traditional songs, dances, and festivals. One of their most famous cultural practices is singing Then, (38) _____. This music often reflects their love for nature and their spiritual beliefs. (39) _____. Their garments, typically made of cotton, are dyed with natural colors like indigo and decorated with simple but elegant patterns.\nIf you are interested in learning more about Vietnam’s cultural diversity, visiting a Tay village will be a fascinating experience. You will not only see their traditional lifestyle but also (40) _____, gaining a deeper understanding of their heritage.", "highlight": "(39)", "noShuffle": true}, {"level": 4, "tag": "MISSING PHRASES · Question 40", "instruction": "Four phrases/ sentences have been removed from the text below. For each question, mark the letter A, B, C, or D on your answer sheet to indicate the correct option that best fits each of the numbered blanks from 37 to 40.", "group": "Missing Phrases", "question": "Question 40. Choose the phrase that fits blank (40).", "options": ["have the opportunity to take part in their festivals and daily activities", "a form of folk music accompanied by a handmade lute", "The Tay people are also skilled in making traditional clothing", "They also raise livestock such as pigs, chickens, and cattle"], "correct": 0, "explanation": "you can also take part in their festivals.", "passage": "Removed phrases:\nA. have the opportunity to take part in their festivals and daily activities\nB. a form of folk music accompanied by a handmade lute\nC. The Tay people are also skilled in making traditional clothing\nD. They also raise livestock such as pigs, chickens, and cattle\n\nThe Tay Ethnic Group in Vietnam\nThe Tay people are one of the largest ethnic groups in Vietnam, mainly living in the northern provinces such as Cao Bang, Lang Son, and Bac Kan. Their villages are often located in valleys or near rivers, surrounded by rice fields and green mountains. Farming is their primary livelihood, with rice being their main crop. (37) _____, which contribute significantly to their daily life.\nThe Tay are known for their rich culture, which includes traditional songs, dances, and festivals. One of their most famous cultural practices is singing Then, (38) _____. This music often reflects their love for nature and their spiritual beliefs. (39) _____. Their garments, typically made of cotton, are dyed with natural colors like indigo and decorated with simple but elegant patterns.\nIf you are interested in learning more about Vietnam’s cultural diversity, visiting a Tay village will be a fascinating experience. You will not only see their traditional lifestyle but also (40) _____, gaining a deeper understanding of their heritage.", "highlight": "(40)", "noShuffle": true}]}</script>
+<script>
+/* ===== CORE ENGINE (shared by all 4 themes) — inlined by scripts/build_game.py ===== */
+const DATA = JSON.parse(document.getElementById('game-data').textContent);
+const META = DATA.meta || {};
+const QUESTIONS = DATA.questions || [];
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const fmtTime = (sec) => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+const shuffle = (a) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+/* Levels: derived from meta.levels or from the "level" values in the questions */
+function getLevels() {
+  if (META.levels && META.levels.length) return META.levels;
+  const ids = [...new Set(QUESTIONS.map(q => q.level))].sort((a, b) => a - b);
+  return ids.map(id => ({ id, name: 'Level ' + id, desc: '' }));
+}
+const LEVELS = getLevels();
+const levelInfo = (id) => LEVELS.find(l => l.id === id) || { id, name: 'Level ' + id, desc: '' };
+const questionsOfLevel = (id) => QUESTIONS.filter(q => q.level === id);
+const isBossLevel = (id) => { const l = levelInfo(id); return !!l.boss || (id === LEVELS[LEVELS.length - 1].id && LEVELS.length > 1 && META.lastLevelIsBoss !== false); };
+
+/* A question's options, optionally shuffled while remembering the correct one */
+function buildOptions(q) {
+  const items = q.options.map((t, i) => ({ text: t, correct: i === q.correct }));
+  return (META.shuffleOptions && !q.noShuffle) ? shuffle(items) : items; // q.noShuffle: options referenced by letter in the passage (missing-phrase blocks)
+}
+
+/* Marks the target token (e.g. "(3)") inside a reading passage */
+function passageHtml(q, markClass) {
+  if (!q.passage) return '';
+  let html = escapeHtml(q.passage).replace(/\n/g, '<br>');
+  if (q.highlight) {
+    const re = new RegExp('(' + escapeHtml(q.highlight).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'g');
+    html = html.replace(re, '<mark class="' + (markClass || 'hl') + '">$1</mark>');
+  }
+  if (q.target) { // word under question: bold + coloured in the passage; q.targetIn = exact context sentence (e.g. "in paragraph 2")
+    const re = new RegExp('\\b(' + escapeHtml(q.target).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')\\b', 'g');
+    const wrap = (t) => t.replace(re, '<b class="tgt-word">$1</b>');
+    if (q.targetIn) { const ctx = escapeHtml(q.targetIn).replace(/\n/g, '<br>'), k = html.indexOf(ctx); if (k > -1) html = html.slice(0, k) + wrap(ctx) + html.slice(k + ctx.length); }
+    else html = wrap(html);
+  }
+  return html;
+}
+
+/* After an answer is revealed: highlight the evidence sentence(s) in the passage in yellow (q.evidence = string | string[]) */
+function showEvidence(q, el) {
+  if (!q.evidence || !el) return;
+  const list = Array.isArray(q.evidence) ? q.evidence : [q.evidence];
+  let first = null;
+  list.forEach(e => {
+    const re = new RegExp([...escapeHtml(e)].map(ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:<[^>]*>)*'));
+    el.innerHTML = el.innerHTML.replace(re, m => '<mark class="evd">' + m + '</mark>');
+  });
+  first = el.querySelector('mark.evd');
+  if (first) setTimeout(() => first.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+}
+
+/* Rank by accuracy; ranks = [[min, label], ...] sorted descending */
+function rankFor(acc, ranks) { for (const [min, label] of ranks) if (acc >= min) return label; return ranks[ranks.length - 1][1]; }
+
+/* Knowledge-review list (shared markup; each theme styles .rv-*) */
+function renderReview(container, items, perfectText) {
+  container.innerHTML = '';
+  if (!items.length) { container.innerHTML = '<div class="rv-perfect">' + perfectText + '</div>'; return; }
+  items.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'rv-item';
+    d.innerHTML = '<div class="rv-q"><b>' + (i + 1) + '.</b> ' + it.q + '</div>' +
+      (it.yours ? '<div class="rv-yours">✗ Your answer: <s>' + it.yours + '</s></div>' : '') +
+      '<div class="rv-correct">✓ Correct answer: ' + it.correct + '</div>' +
+      '<div class="rv-note">💡 ' + (it.note || '') + '</div>';
+    container.appendChild(d);
+  });
+}
+
+/* ---------- sound (Web Audio, no files needed) ---------- */
+const Sound = {
+  ctx: null, muted: false, timer: null, step: 0,
+  init() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); },
+  tone(f, type, dur, vol) {
+    if (this.muted) return; this.init();
+    try {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain(), t = this.ctx.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(vol || 0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
+      o.connect(g); g.connect(this.ctx.destination); o.start(t); o.stop(t + (dur || 0.15));
+    } catch (e) { }
+  },
+  seq(notes, gap, type, dur, vol) { notes.forEach((f, i) => setTimeout(() => this.tone(f, type, dur, vol), i * gap)); },
+  correct() { this.seq([523.25, 659.25, 783.99], 85, 'sine', 0.2, 0.16); },
+  wrong() { this.seq([220, 165], 130, 'triangle', 0.28, 0.14); },
+  levelUp() { this.seq([440, 554.37, 659.25, 880], 100, 'triangle', 0.22, 0.14); },
+  win() { this.seq([523.25, 659.25, 783.99, 1046.5], 150, 'sine', 0.35, 0.16); },
+  click() { this.tone(700, 'sine', 0.06, 0.08); },
+  /* gentle looping background (kind: 'beat' | 'calm') – kept quiet on purpose */
+  startBgm(kind) {
+    if (this.timer || this.muted) return; this.init(); this.step = 0;
+    const calm = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 392.0, 349.23];
+    const bass = [130.81, 130.81, 164.81, 146.83];
+    if (kind === 'beat') {
+      this.timer = setInterval(() => {
+        if (this.muted) return;
+        if (this.step % 2 === 0) this.tone(85, 'sine', 0.08, 0.1);
+        this.tone(1300, 'square', 0.03, 0.012);
+        if (this.step % 4 === 0) this.tone(bass[Math.floor(this.step / 4) % 4], 'triangle', 0.2, 0.08);
+        this.step = (this.step + 1) % 16;
+      }, 240);
+    } else {
+      this.timer = setInterval(() => { if (!this.muted) this.tone(calm[this.step++ % calm.length], 'sine', 0.3, 0.03); }, 450);
+    }
+  },
+  stopBgm() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+  toggle(kind) { this.muted = !this.muted; if (this.muted) this.stopBgm(); else this.startBgm(kind); return this.muted; }
+};
+
+
+/* ---------- Time spent per question (until the answer is chosen; time away from the page is not counted) ---------- */
+const QTime = (() => {
+  const T = { t: {}, done: {}, cur: -1, since: 0 };
+  const flush = () => { if (T.cur >= 0 && T.since && !T.done[T.cur]) T.t[T.cur] = (T.t[T.cur] || 0) + (Date.now() - T.since) / 1000; T.since = 0; };
+  T.reset = () => { T.t = {}; T.done = {}; T.cur = -1; T.since = 0; };
+  T.show = (i) => { flush(); T.cur = i; T.since = document.visibilityState === 'hidden' ? 0 : Date.now(); };
+  T.answered = (i) => { if (i === T.cur) flush(); T.done[i] = true; };
+  T.stop = () => flush();
+  T.list = (n, ans) => Array.from({ length: n }, (_, i) => ans[i] ? Math.round((T.t[i] || 0) * 10) / 10 : -1); // -1 = not answered
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); else if (T.cur >= 0 && !T.done[T.cur]) T.since = Date.now(); });
+  return T;
+})();
+
+/* ---------- Anti-cheating guard (exam mode): detects leaving the page, blocks copy/paste/right-click, reports to the Sheet ---------- */
+const Guard = (() => {
+  const G = { quietUntil: 0, active: false, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: null };
+  let toastEl = null, hideT = null;
+  const say = (txt) => {
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:99998;padding:10px 18px;border-radius:14px;background:#fef2f2;color:#991b1b;border:2px solid #fca5a5;font:700 15px/1.35 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center'; document.body.appendChild(toastEl); }
+    toastEl.textContent = txt; toastEl.style.display = 'block'; clearTimeout(hideT); hideT = setTimeout(() => toastEl.style.display = 'none', 5000);
+  };
+  const leave = () => { if (!G.active || G.since || Date.now() < G.quietUntil) return; G.since = Date.now(); G.leaves++; };
+  const back = () => {
+    if (!G.active || !G.since || document.visibilityState !== 'visible' || !document.hasFocus()) return;
+    G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0;
+    say('⚠️ Hệ thống đã ghi nhận bạn rời khỏi bài làm (lần ' + G.leaves + ', ' + fmtTime(G.away) + '). Việc này được báo cho giáo viên.');
+    if (META.maxLeaves && G.leaves >= META.maxLeaves && G.onLimit) { const f = G.onLimit; G.onLimit = null; say('⛔ Bạn đã rời khỏi bài làm quá ' + META.maxLeaves + ' lần – bài được nộp tự động.'); setTimeout(f, 1200); }
+  };
+  const block = (e, why) => { if (!G.active) return; const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return; e.preventDefault(); G.blocked++; say('🚫 Không được sao chép / dùng chuột phải trong khi làm bài (' + why + ').'); };
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? leave() : back());
+  window.addEventListener('blur', leave); window.addEventListener('focus', () => setTimeout(back, 50));
+  ['copy', 'cut', 'paste', 'dragstart'].forEach(ev => document.addEventListener(ev, e => block(e, ev)));
+  document.addEventListener('contextmenu', e => block(e, 'chuột phải'));
+  document.addEventListener('keydown', e => {
+    if (!G.active) return; const k = e.key.toLowerCase(), m = e.ctrlKey || e.metaKey;
+    if ((m && ['c', 'x', 'v', 'a', 'p', 's', 'u'].includes(k)) || k === 'f12' || (m && e.shiftKey && ['i', 'j', 'c'].includes(k))) block(e, 'phím tắt');
+  });
+  G.mute = (ms) => { G.quietUntil = Date.now() + (ms || 1000); G.since = 0; }; // ignore blur/focus noise caused by our own confirm() dialogs
+  G.begin = (onLimit) => {
+    Object.assign(G, { active: true, leaves: 0, away: 0, blocked: 0, since: 0, last: null, onLimit: onLimit || null });
+    document.body.classList.add('guard-on');
+    if (!document.getElementById('guard-css')) { const st = document.createElement('style'); st.id = 'guard-css'; st.textContent = 'body.guard-on,body.guard-on *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none}body.guard-on input,body.guard-on textarea{-webkit-user-select:text!important;user-select:text!important}'; document.head.appendChild(st); }
+    say('🔒 Chế độ làm bài nghiêm túc: mỗi lần chuyển tab/cửa sổ hoặc sao chép đều được ghi lại và báo cho giáo viên.');
+  };
+  G.end = () => {
+    if (G.last) return G.last;
+    if (G.active && G.since) { G.away += Math.round((Date.now() - G.since) / 1000); G.since = 0; }
+    G.active = false; document.body.classList.remove('guard-on');
+    return G.last = { leaves: G.leaves, away: G.away, blocked: G.blocked };
+  };
+  return G;
+})();
+
+/* ---------- Nối với web "Tiếng Anh cùng cô Thủy" (giao thức v1) ----------
+   Web mở bài trong khung kèm ?po=<địa chỉ web>. Trò nhận tên, lớp từ web và gửi điểm về.
+   Điểm thang 10, tính LẦN NỘP ĐẦU (taskId "CK"), làm lại chỉ để luyện. */
+const Web = (() => {
+  const PO = new URLSearchParams(location.search).get('po') || '';
+  const on = window.parent !== window && /^https?:\/\//.test(PO);
+  const W = { on, aid: '' }; let wait = null;
+  const post = (m) => { if (on) window.parent.postMessage(Object.assign({ v: 1 }, m), PO); };
+  const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v || ''; };
+  window.addEventListener('message', (e) => {
+    if (!on || e.source !== window.parent || e.origin !== PO) return;
+    const m = e.data; if (!m || m.v !== 1) return;
+    if (m.type === 'GAME_INIT') { W.aid = String(m.attemptId || ''); const st = m.student || {}; set('stName', st.displayName); set('stClass', st.className); }
+    if (m.type === 'GAME_ACK' && wait && m.submitId === wait.id) {
+      if (m.ok) { wait.say('✅ Đã gửi điểm cho cô giáo' + (m.late ? ' (nộp muộn)' : ''), 'ok'); wait = null; }
+      else if (m.retry) wait.say('📶 Chưa có mạng – giữ trang này, điểm sẽ tự gửi.', 'wait');
+      else { wait.say('⚠️ ' + (m.message || 'Web chưa nhận điểm'), 'bad'); wait = null; }
+    }
+  });
+  let n = 0; const hello = () => { if (!W.aid && n++ < 12) { post({ type: 'GAME_READY' }); setTimeout(hello, 800); } };
+  if (on) hello();
+  W.send = (r, say) => {
+    if (!on) { say('⚠️ Đang mở ngoài web: điểm KHÔNG gửi về cô.', 'bad'); return; }
+    const sid = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const payload = { taskId: 'CK', level: 'L1', score: Math.round(r.right / r.N * 1000) / 100, max: 10, seconds: r.secs, answers: 'Đúng ' + r.right + '/' + r.N + ((r.wrongList || []).length ? '. Sai/chưa làm: ' + r.wrongList.join(', ') : '') };
+    let tries = 0; wait = { id: sid, say }; say('⏳ Đang gửi điểm cho cô giáo…', 'wait');
+    (function go() {
+      if (!wait || wait.id !== sid) return;
+      if (++tries > 8) { say('⚠️ Chưa gửi được điểm. Kiểm tra mạng và báo cô.', 'bad'); return; }
+      if (W.aid) post({ type: 'GAME_SUBMIT', attemptId: W.aid, submitId: sid, payload }); else post({ type: 'GAME_READY' });
+      setTimeout(go, W.aid ? 3000 * tries : 1000);
+    })();
+  };
+  return W;
+})();
+
+/* ---------- Lưu bài làm dở: chỉ cho đề cương (META.revision). Lưu trên chính máy đang làm, xoá khi nộp ---------- */
+const Draft = (() => {
+  const D = { on: !!META.revision }; let key = '', last = null;
+  const sig = () => { let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0; return h; };
+  const val = (id) => (document.getElementById(id) || {}).value || '';
+  D.save = (S) => {
+    if (!D.on || !key || !S.ans) return; last = S;
+    try { localStorage.setItem(key, JSON.stringify({ S: Object.assign({}, S, { skipped: [...S.skipped], opts: undefined, used: Math.round((Date.now() - S.t0) / 1000) }), q: { t: QTime.t, done: QTime.done }, g: { leaves: Guard.leaves, away: Guard.away, blocked: Guard.blocked } })); } catch (e) { }
+  };
+  /* gọi ngay sau khi tạo trạng thái mới: chép bài cũ (nếu có) vào S, trả về số câu đã làm */
+  D.load = (S) => {
+    if (!D.on) return 0;
+    key = 'gs-draft:' + sig() + ':' + val('stName') + ':' + val('stClass'); last = null;
+    let d = null; try { d = JSON.parse(localStorage.getItem(key)); } catch (e) { }
+    if (!d || !d.S || !(d.S.t > 0)) return 0;
+    const used = d.S.used || 0; delete d.S.used;
+    Object.assign(S, d.S, { skipped: new Set(d.S.skipped), t0: Date.now() - used * 1000 });
+    Object.assign(QTime.t, d.q.t); Object.assign(QTime.done, d.q.done); Object.assign(Guard, d.g);
+    return Object.keys(S.ans).length;
+  };
+  D.clear = () => { if (key) try { localStorage.removeItem(key); } catch (e) { } key = ''; last = null; };
+  window.addEventListener('pagehide', () => { if (last) D.save(last); });
+  return D;
+})();
+const draftRule = () => Draft.on ? ' 💾 Bài được tự lưu: có thể thoát ra, lần sau mở lại trên cùng máy để làm tiếp.' : '';
+
+/* Đề dài: trên điện thoại bảng số câu cuộn trong khung thấp để không đẩy câu hỏi xuống xa */
+if (QUESTIONS.length > 40) { const st = document.createElement('style'); st.textContent = '@media(max-width:900px){.nvbox{max-height:176px!important;overflow-y:auto!important;overscroll-behavior:contain;padding:3px!important;align-content:start}}'; document.head.appendChild(st); }
+function showCurrent(el) { const b = el.querySelector('.nv.cur'); el.classList.add('nvbox'); if (!b) return; const r = b.getBoundingClientRect(), p = el.getBoundingClientRect(); if (r.top < p.top || r.bottom > p.bottom) el.scrollTop += r.top - p.top - (p.height - r.height) / 2; }
+
+/* Điện thoại: chọn câu xong thì đưa thẳng tới câu hỏi */
+function toQuestion() { if (innerWidth > 900) return; const e = ['qn', 'qTag', 'exb', 'hz'].map(i => document.getElementById(i)).find(Boolean); if (e) e.scrollIntoView({ block: 'start' }); }
+
+/* ---------- Đề cương: bảng số chia theo cụm kiến thức (q.group), bấm cụm nào chỉ hiện số câu của cụm đó ---------- */
+const groupOf = (q) => q.group || levelInfo(q.level).name.replace(/^Level \d+\s*:?\s*/i, '').replace(/^BOSS\s*[–—:-]\s*/i, '');
+function groupTabs(el, order, ans, cur, go) {
+  if (!META.revision) return;
+  const names = [...new Set(order.map(groupOf))]; if (names.length < 2) return;
+  let bar = el.parentNode.querySelector('.grpbar');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'grpbar'; bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px'; el.parentNode.insertBefore(bar, el); }
+  const active = groupOf(order[cur]);
+  [...el.children].forEach((b, i) => b.style.display = groupOf(order[i]) === active ? '' : 'none');
+  bar.innerHTML = '';
+  names.forEach(n => {
+    const ids = order.map((q, i) => i).filter(i => groupOf(order[i]) === n), done = ids.filter(i => ans[i]).length;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'grp' + (n === active ? ' on' : '');
+    b.style.cssText = 'font:700 13px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;cursor:pointer;border:2px solid ' + (n === active ? '#fbbf24;background:#fbbf24;color:#1c1917' : 'rgba(148,163,184,.6);background:rgba(148,163,184,.14);color:inherit');
+    b.textContent = n + ' · ' + done + '/' + ids.length + (done === ids.length ? ' ✓' : '');
+    b.onclick = () => { const to = ids.find(i => !ans[i]); go(to === undefined ? ids[0] : to); if (innerWidth <= 900) setTimeout(() => el.parentNode.querySelector('.grpbar').scrollIntoView({ block: 'start' }), 450); };
+    bar.appendChild(b);
+  });
+}
+
+/* Hộp hỏi trong trang: khung của web chặn confirm()/alert() của trình duyệt */
+function askBox(text, yes) {
+  const o = document.createElement('div');
+  o.id = 'ask-box'; o.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#fff;color:#111;border-radius:18px;padding:22px;max-width:420px;width:100%;text-align:center;font:700 18px/1.5 system-ui,sans-serif"><p style="white-space:pre-line;margin:0 0 16px"></p><button data-a="no" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #94a3b8;background:#fff;color:#111;cursor:pointer">Làm tiếp</button><button data-a="yes" style="font:inherit;padding:10px 18px;margin:4px;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;cursor:pointer">Nộp bài</button></div>';
+  o.querySelector('p').textContent = text;
+  o.onclick = (e) => { const a = e.target.dataset.a; if (!a) return; o.remove(); if (a === 'yes') yes(); };
+  const old = document.getElementById('ask-box'); if (old) old.remove();
+  document.body.appendChild(o);
+}
+
+/* ---------- Report to Google Sheet (optional: only when META.sheetUrl is set by build_game.py) ---------- */
+const Report = (() => {
+  const KEY = 'gs-queue-' + (META.sheetUrl || '').slice(-12), R = {};
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
+  const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch (e) { } };
+  const badge = (txt, cls) => {
+    let b = document.getElementById('rpt-badge');
+    if (!b) { b = document.createElement('div'); b.id = 'rpt-badge'; b.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;padding:9px 18px;border-radius:999px;font:700 15px/1.3 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.2);max-width:92vw;text-align:center'; document.body.appendChild(b); }
+    b.textContent = txt; b.style.background = cls === 'ok' ? '#dcfce7' : cls === 'wait' ? '#fef3c7' : '#fee2e2'; b.style.color = cls === 'ok' ? '#166534' : cls === 'wait' ? '#92400e' : '#991b1b'; b.style.display = 'block';
+    clearTimeout(b._h); if (cls === 'ok') b._h = setTimeout(() => b.style.display = 'none', 6000);
+  };
+  const post = (rec) => fetch(META.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(rec) });
+  R.flush = async (quiet) => {
+    if (!META.sheetUrl) return;
+    let q = load(); if (!q.length) return;
+    const left = [];
+    for (const rec of q) { try { await post(rec); } catch (e) { left.push(rec); } }
+    save(left);
+    if (!quiet) left.length ? badge('📶 Chưa có mạng – bài làm đã được lưu, sẽ tự gửi cho cô khi có mạng.', 'wait') : badge('✅ Đã gửi kết quả cho cô giáo!', 'ok');
+  };
+  /* r = result from the game; name/class are read from the start screen inputs (#stName, #stClass) */
+  R.send = (r) => {
+    const ask = document.getElementById('ask-box'); if (ask) ask.remove();
+    if (Web.on || !META.sheetUrl) Web.send(r, badge);
+    if (!META.sheetUrl) return;
+    const v = (id) => { const e = document.getElementById(id); return e ? e.value.trim() : ''; };
+    const rec = { token: META.sheetToken || '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      school: META.school || '', grade: META.grade ? 'Khối ' + META.grade : (META.gradeLabel || ''), term: META.term || '', test: META.reportName || META.title || document.title,
+      name: v('stName') || 'Không tên', cls: v('stClass'), score: r.score, combo: r.maxCombo, right: r.right, N: r.N, un: r.un, secs: r.secs, wrong: r.wrongList || [], qt: r.qt || [], leaves: (r.guard || {}).leaves || 0, awaySecs: (r.guard || {}).away || 0, blocked: (r.guard || {}).blocked || 0 };
+    const q = load(); q.push(rec); save(q); badge('⏳ Đang gửi kết quả cho cô giáo…', 'wait'); R.flush();
+  };
+  window.addEventListener('online', () => R.flush(true)); setTimeout(() => R.flush(true), 1500);
+  return R;
+})();
+
+// Cover title: line 1 = school / game name, line 2 = "Grade n" (never wrap "Grade 9" alone), everything centred.
+function coverTitle(el, title, upper) {
+  const t = String(title || ''), m = t.match(/^(.*?)\s*[–—-]\s*(Grade\s*\d+)\s*$/i);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;'), f = s => upper ? s.toUpperCase() : s;
+  el.style.textAlign = 'center';
+  el.innerHTML = m ? '<span style="display:block">' + esc(f(m[1])) + '</span><span style="display:block;font-size:.8em;margin-top:.15em">' + esc(f(m[2])) + '</span>' : esc(f(t));
+}
+
+/* ===== Đổ đề vào các khuôn dựng từ file gốc của cô (Khu vườn, Tháp, Thành phố mơ ước, Tô màu, Ấp trứng) ===== */
+const FEED = (() => {
+  const F = {};
+  const ORDER = LEVELS.flatMap(l => questionsOfLevel(l.id));
+  const plainText = (s) => { const d = document.createElement('div'); d.innerHTML = String(s || ''); return d.textContent.trim(); };
+  const titleCase = (s) => String(s).toLowerCase().replace(/(^|[\s&/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+  let h = 7; for (const c of JSON.stringify(QUESTIONS)) h = (h * 31 + c.charCodeAt(0)) | 0;
+  F.sig = (h >>> 0).toString(36);
+  F.title = ('English ' + (META.grade || '') + ' - ' + (META.reportName || META.title || '')).replace('  ', ' ');
+  F.name = META.reportName || META.title || '';
+  F.plain = plainText;
+
+  /* Thứ tự lựa chọn: trộn theo từng máy, mở lại vẫn như cũ */
+  let seed = 0;
+  try { seed = +localStorage.getItem('gs-seed:' + F.sig) || 0; if (!seed) { seed = 1 + Math.floor(Math.random() * 1e9); localStorage.setItem('gs-seed:' + F.sig, seed); } } catch (e) { seed = 12345; }
+  const order = (q, i) => {
+    const a = q.options.map((_, k) => k);
+    if (!META.shuffleOptions || q.noShuffle) return a;
+    let x = (seed + i * 7919) % 2147483647 || 1;
+    for (let k = a.length - 1; k > 0; k--) { x = (x * 48271) % 2147483647; const j = x % (k + 1); [a[k], a[j]] = [a[j], a[k]]; }
+    return a;
+  };
+
+  /* Chặng: đề cương = mỗi cụm kiến thức một chặng; đề thi = tối đa 5 chặng chia đều, chặng cuối là BOSS */
+  const clusters = META.revision ? [...new Set(ORDER.map(groupOf))] : [];
+  const byCluster = clusters.length > 1;
+  const K = byCluster ? clusters.length : Math.min(5, Math.max(1, Math.ceil(ORDER.length / 8)));
+  const stageOf = (q, i) => byCluster ? clusters.indexOf(groupOf(q)) : Math.floor(i * K / ORDER.length);
+
+  const passIds = new Map();
+  F.questions = ORDER.map((q, i) => {
+    const perm = order(q, i);
+    let pid = null;
+    if (q.passage) { if (!passIds.has(q.passage)) passIds.set(q.passage, 'P' + (passIds.size + 1)); pid = passIds.get(q.passage); }
+    const m = q.passage && q.highlight && String(q.highlight).match(/^\((\d+)\)/);
+    return {
+      n: i + 1, src: q, stage: stageOf(q, i), tag: titleCase(q.tag || groupOf(q)),
+      instruction: plainText(q.instruction), stem: q.question, notice: q.notice || '',
+      options: perm.map(k => q.options[k]), answer: perm.indexOf(q.correct),
+      why: q.explanation || '', passageId: pid, blankNo: m ? +m[1] : null,
+      evidenceText: [].concat(q.evidence || []).join(' … ')
+    };
+  });
+
+  F.stages = Array.from({ length: K }, (_, s) => {
+    const qs = F.questions.filter(q => q.stage === s);
+    const boss = !byCluster && K >= 3 && s === K - 1;
+    const topics = byCluster ? clusters[s] : [...new Set(qs.map(q => q.tag))].slice(0, 4).join(', ');
+    const range = qs.length ? qs[0].n + '–' + qs[qs.length - 1].n : '';
+    return { i: s, boss, qs, topics, range, size: qs.length, name: byCluster ? clusters[s] : (boss ? 'BOSS' : 'Stage ' + (s + 1)) };
+  });
+
+  /* Bài đọc: trả về HTML, mỗi trò tự bọc chỗ trống / dẫn chứng / từ khoá bằng class của mình */
+  const rawPass = {}; passIds.forEach((id, text) => rawPass[id] = text);
+  F.passageIds = Object.keys(rawPass);
+  F.passage = (pid, wrap) => {
+    let raw = rawPass[pid];
+    const qs = F.questions.filter(q => q.passageId === pid);
+    let title = '';
+    const nl = raw.indexOf('\n'), first = raw.slice(0, nl).trim();
+    if (nl > 0 && first.length <= 70 && !/[.,:;_]$/.test(first) && !/\(\d+\)/.test(first)) { title = first; raw = raw.slice(nl + 1).replace(/^\n+/, ''); }
+    const blanks = [], marks = [];
+    const spots = (needle, from, to) => { const out = []; if (!needle) return out; for (let k = raw.indexOf(needle, from || 0); k > -1 && k < (to === undefined ? raw.length : to); k = raw.indexOf(needle, k + needle.length)) out.push(k); return out; };
+    qs.forEach(q => {
+      const s = q.src;
+      if (q.blankNo !== null) spots(s.highlight).forEach(k => { const tail = raw.slice(k + s.highlight.length).match(/^\s*_+/); blanks.push({ a: k, b: k + s.highlight.length + (tail ? tail[0].length : 0), n: q.n, no: q.blankNo }); });
+      else spots(s.highlight).forEach(k => marks.push({ a: k, b: k + s.highlight.length, n: q.n, type: 'kw' }));
+      if (s.target) {
+        const c = s.targetIn ? raw.indexOf(s.targetIn) : -1;
+        spots(s.target, c > -1 ? c : 0, c > -1 ? c + s.targetIn.length : undefined).forEach(k => marks.push({ a: k, b: k + s.target.length, n: q.n, type: 'kw' }));
+      }
+      [].concat(s.evidence || []).forEach(e => { const k = raw.indexOf(e); if (k > -1) marks.push({ a: k, b: k + e.length, n: q.n, type: 'ev' }); });
+    });
+    const cuts = new Set([0, raw.length]);
+    marks.concat(blanks).forEach(r => { cuts.add(r.a); cuts.add(r.b); });
+    blanks.forEach(r => [...cuts].forEach(c => { if (c > r.a && c < r.b) cuts.delete(c); }));
+    const pts = [...cuts].sort((a, b) => a - b);
+    let html = '';
+    for (let p = 0; p < pts.length - 1; p++) {
+      const a = pts[p], b = pts[p + 1];
+      const blank = blanks.find(r => r.a === a);
+      let piece = blank ? wrap.blank(blank.n, blank.no, escapeHtml(raw.slice(a, b))) : escapeHtml(raw.slice(a, b)).replace(/\n/g, '<br>');
+      const ids = (type) => [...new Set(marks.filter(r => r.type === type && r.a < b && r.b > a).map(r => r.n))];
+      const kw = ids('kw'), ev = ids('ev');
+      if (kw.length) piece = wrap.kw(kw, piece);
+      if (ev.length) piece = wrap.ev(ev, piece);
+      html += piece;
+    }
+    const nums = qs.map(q => q.n);
+    return { title, html, range: nums.length > 1 ? nums[0] + ' – ' + nums[nums.length - 1] : String(nums[0] || '') };
+  };
+
+  /* Bắt đầu làm bài / nộp bài: ghi nhận rời trang và gửi điểm cho cô (mỗi lượt gửi một lần) */
+  let t0 = Date.now(), sent = false, on = false;
+  F.begin = () => { t0 = Date.now(); sent = false; on = true; Guard.begin(); };
+  F.resume = () => { if (!on) F.begin(); };
+  F.report = (isRight, seconds) => {
+    if (sent) return;
+    sent = true; on = false;
+    const wrongList = F.questions.filter(q => !isRight(q.n)).map(q => 'Q' + q.n);
+    const right = F.questions.length - wrongList.length;
+    Report.send({ right, wrong: wrongList.length, un: 0, N: F.questions.length, score: right * 10, maxCombo: 0, secs: seconds || Math.round((Date.now() - t0) / 1000), wrongList, guard: Guard.end() });
+  };
+  return F;
+})();
+
+</script>
+<script>
+    /**
+     * Render Stained-Glass Emerald Night, Crescent Moon & Golden Sailboat Artwork on HTML5 Canvas
+     */
+    function drawMasterpieceCanvas() {
+      const canvas = document.getElementById("artworkCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = 800;
+      const H = 600;
+
+      // 1. Deep Emerald-Teal Night Sky Gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.62);
+      skyGrad.addColorStop(0, "#031715");
+      skyGrad.addColorStop(0.55, "#07342f");
+      skyGrad.addColorStop(1, "#0d4f47");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H * 0.62);
+
+      // 2. Twinkling Golden Stars in the Emerald Sky
+      const stars = [
+        [240, 85, 2], [295, 65, 2.5], [355, 110, 2], [445, 70, 3], [510, 95, 2],
+        [565, 130, 2.5], [270, 150, 2], [420, 145, 2.5], [490, 175, 2], [330, 195, 2],
+        [460, 220, 2], [535, 205, 1.5], [220, 120, 1.5], [390, 90, 2], [595, 95, 2]
+      ];
+      stars.forEach(([x, y, r]) => {
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 3. Glowing Lime-Gold Crescent Moon
+      ctx.save();
+      ctx.shadowColor = "#bef264";
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = "#ecfccb";
+      ctx.beginPath();
+      ctx.arc(365, 145, 36, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#062e29";
+      ctx.beginPath();
+      ctx.arc(365, 133, 30, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 4. Amber-Orange Stained-Glass Horizon Clouds & Distant Mountains
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.moveTo(0, 315);
+      ctx.quadraticCurveTo(180, 270, 360, 295);
+      ctx.quadraticCurveTo(560, 240, 800, 265);
+      ctx.lineTo(800, 365);
+      ctx.lineTo(0, 365);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dark Teal Mountain Silhouette
+      ctx.fillStyle = "#0b3532";
+      ctx.beginPath();
+      ctx.moveTo(0, 365);
+      ctx.lineTo(0, 330);
+      ctx.quadraticCurveTo(150, 305, 300, 335);
+      ctx.quadraticCurveTo(490, 310, 660, 285);
+      ctx.lineTo(800, 275);
+      ctx.lineTo(800, 365);
+      ctx.closePath();
+      ctx.fill();
+
+      // 5. Golden Sunset Water & Deep Emerald Foreground Ripples
+      const waterGrad = ctx.createLinearGradient(0, 365, 0, H);
+      waterGrad.addColorStop(0, "#fbbf24");
+      waterGrad.addColorStop(0.35, "#f59e0b");
+      waterGrad.addColorStop(0.62, "#0d4a43");
+      waterGrad.addColorStop(1, "#041c1a");
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, 365, W, H - 365);
+
+      // Mosaic Water Ripples & Shimmering Lime/Gold Reflections
+      for (let row = 0; row < 12; row++) {
+        const y = 375 + row * 17;
+        for (let col = 0; col < 14; col++) {
+          const x = 30 + col * 54 + (row % 2) * 20;
+          ctx.fillStyle = row < 5
+            ? (col % 2 === 0 ? "rgba(254, 240, 138, 0.55)" : "rgba(217, 119, 6, 0.45)")
+            : (col % 3 === 0 ? "rgba(245, 158, 11, 0.55)" : "rgba(16, 185, 129, 0.35)");
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(x, y, 36, 7, 4) : ctx.rect(x, y, 36, 7);
+          ctx.fill();
+        }
+      }
+
+      // 6. Glowing Lime-Chartreuse Twin-Sailboat & Water Reflection
+      // Reflection waves
+      for (let i = 0; i < 8; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#bef264" : "#fde047";
+        ctx.fillRect(515 + (i % 2) * 6, 405 + i * 16, 68 - i * 4, 9);
+      }
+
+      // Boat Hull
+      ctx.fillStyle = "#041514";
+      ctx.beginPath();
+      ctx.moveTo(475, 385);
+      ctx.lineTo(615, 385);
+      ctx.lineTo(595, 402);
+      ctx.lineTo(492, 402);
+      ctx.closePath();
+      ctx.fill();
+
+      // Main & Fore Glowing Lime-Yellow Sails
+      const sailGrad = ctx.createLinearGradient(490, 260, 595, 380);
+      sailGrad.addColorStop(0, "#d9f99d");
+      sailGrad.addColorStop(0.6, "#a3e635");
+      sailGrad.addColorStop(1, "#4d7c0f");
+      ctx.fillStyle = sailGrad;
+      ctx.strokeStyle = "#041816";
+      ctx.lineWidth = 3;
+
+      // Left Sail
+      ctx.beginPath();
+      ctx.moveTo(548, 265);
+      ctx.quadraticCurveTo(505, 325, 482, 378);
+      ctx.lineTo(548, 378);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Right Sail
+      ctx.beginPath();
+      ctx.moveTo(585, 252);
+      ctx.quadraticCurveTo(558, 315, 552, 378);
+      ctx.lineTo(596, 378);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 7. Framing Autumn-Amber Tree Canopy & Stained-Glass Branches
+      const drawCanopyCluster = (pts) => {
+        pts.forEach(([x, y, r]) => {
+          const g = ctx.createRadialGradient(x, y, 6, x, y, r);
+          g.addColorStop(0, "#f59e0b");
+          g.addColorStop(0.65, "#b45309");
+          g.addColorStop(1, "#451a03");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#1c0a00";
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        });
+      };
+      drawCanopyCluster([
+        [45, 45, 72], [135, 35, 65], [225, 25, 55], [40, 145, 68], [115, 165, 52], [45, 245, 62],
+        [755, 45, 75], [665, 35, 65], [575, 28, 52], [755, 145, 68], [685, 165, 54], [755, 235, 58]
+      ]);
+
+      // Bottom Burnt-Orange Shoreline
+      ctx.fillStyle = "#c2410c";
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      ctx.lineTo(0, 545);
+      ctx.quadraticCurveTo(380, 515, 800, 555);
+      ctx.lineTo(800, H);
+      ctx.closePath();
+      ctx.fill();
+
+      // Top Center Emblem Banner
+      ctx.fillStyle = "rgba(4, 24, 22, 0.88)";
+      ctx.strokeStyle = "#bef264";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(185, 16, 430, 44, 12);
+      } else {
+        ctx.rect(185, 16, 430, 44);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#bef264";
+      ctx.font = "bold 20px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(FEED.name.toUpperCase() + " • EMERALD BAY GALLERY", 400, 45);
+    }
+
+    /**
+     * Dữ liệu đề (đổ từ file nội dung)
+     */
+    const KEYS = ['A', 'B', 'C', 'D'];
+    const EXAM_DATA = {
+      questions: FEED.questions.map(q => ({
+        id: q.n, passageId: q.passageId, stage: q.stage, section: q.tag, instruction: q.instruction,
+        stem: (q.notice ? `<div style="background:#fff;color:#111;border-radius:12px;padding:10px;margin:0 auto 12px;max-width:420px;text-align:center">${q.notice}</div>` : '') + q.stem,
+        options: Object.fromEntries(q.options.map((t, k) => [KEYS[k], t])), answer: KEYS[q.answer], evidenceText: q.evidenceText, explanation: q.why
+      }))
+    };
+    const TOTAL = EXAM_DATA.questions.length;
+    /* Bức tranh luôn được chia đúng bằng số câu (40 câu = 8 x 5 như bản gốc) */
+    const TILE_COLS = Math.max(4, Math.ceil(Math.sqrt(TOTAL * 8 / 5)));
+
+    /**
+     * Application State & LocalStorage Persistence
+     */
+    const STORAGE_KEY = "PICTURE_REVEAL_" + FEED.sig;
+    let state = {
+      started: false,
+      currentQ: 1,
+      answers: {},
+      flagged: {},
+      submitted: false,
+      soundEnabled: true,
+      filterWrongOnly: false
+    };
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentQ: state.currentQ,
+          answers: state.answers,
+          flagged: state.flagged,
+          submitted: state.submitted,
+          soundEnabled: state.soundEnabled
+        }));
+      } catch (e) {
+        console.warn("LocalStorage save skipped:", e);
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.currentQ = parsed.currentQ || 1;
+          state.answers = parsed.answers || {};
+          state.flagged = parsed.flagged || {};
+          state.submitted = Boolean(parsed.submitted);
+          state.soundEnabled = parsed.soundEnabled !== undefined ? parsed.soundEnabled : true;
+        }
+      } catch (e) {
+        console.warn("LocalStorage load skipped:", e);
+      }
+    }
+
+    /**
+     * Web Audio API Short Sound Effects (No external audio files)
+     */
+    let audioCtx = null;
+    function playSfx(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "select") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.11);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === "click") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(360, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === "submit") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.1);
+          osc.frequency.setValueAtTime(659.25, now + 0.2);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        }
+      } catch (err) {
+        // Ignore audio errors if blocked
+      }
+    }
+
+    /**
+     * Custom Modal Helper (Zero alert/confirm usage)
+     */
+    function showModal(title, bodyHtml, buttons) {
+      const modal = document.getElementById("customModal");
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      const actionsEl = document.getElementById("modalActions");
+      actionsEl.innerHTML = "";
+
+      buttons.forEach(btn => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-studio" + (btn.primary ? " btn-primary-amber" : "");
+        b.textContent = btn.label;
+        b.addEventListener("click", () => {
+          modal.style.display = "none";
+          if (btn.onClick) btn.onClick();
+        });
+        actionsEl.appendChild(b);
+      });
+
+      modal.style.display = "flex";
+    }
+
+    /**
+     * Render 40-Tile Puzzle Grid & 40-Question Palette
+     */
+    function renderTilesAndPalette(highlightUnanswered = false) {
+      const tilesOverlay = document.getElementById("tilesOverlay");
+      const paletteEl = document.getElementById("questionPalette");
+      tilesOverlay.innerHTML = "";
+      paletteEl.innerHTML = "";
+
+      const answeredCount = Object.keys(state.answers).length;
+      let correctCount = 0;
+      EXAM_DATA.questions.forEach(item => {
+        if (state.answers[item.id] === item.answer) correctCount++;
+      });
+
+      document.getElementById("tileProgressLabel").textContent = `🖼️ Unlocked: ${correctCount}/${TOTAL} (Done: ${answeredCount}/${TOTAL})`;
+      document.getElementById("tileProgressBar").style.width = `${(correctCount / TOTAL) * 100}%`;
+
+      tilesOverlay.style.gridTemplateColumns = `repeat(${TILE_COLS}, 1fr)`;
+      tilesOverlay.style.gridTemplateRows = `repeat(${Math.ceil(TOTAL / TILE_COLS)}, 1fr)`;
+      const curStage = EXAM_DATA.questions[state.currentQ - 1].stage;
+
+      EXAM_DATA.questions.forEach((q) => {
+        const isAnswered = Boolean(state.answers[q.id]);
+        const isCurrent = state.currentQ === q.id;
+        const isFlagged = Boolean(state.flagged[q.id]);
+        const isCorrect = state.answers[q.id] === q.answer;
+
+        // 1. Tile on Left Stage (Opens immediately when answered correctly; stays locked on wrong)
+        const tile = document.createElement("div");
+        tile.className = "puzzle-tile";
+        if (state.submitted) {
+          tile.classList.add("fully-revealed");
+        } else if (isAnswered && isCorrect) {
+          tile.classList.add("opened");
+        } else if (isAnswered && !isCorrect) {
+          tile.classList.add("wrong-tile");
+        }
+        if (isCurrent && !state.submitted) {
+          tile.classList.add("active-tile");
+        }
+        tile.textContent = q.id;
+        tile.title = `Go to Question ${q.id}`;
+        tile.addEventListener("click", () => goToQuestion(q.id));
+        tilesOverlay.appendChild(tile);
+
+        // 2. Pill on 40-Question Bar (Immediate green/red status as soon as answered)
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "q-pill";
+        if (isCurrent) pill.classList.add("current");
+        if (isAnswered || state.submitted) {
+          pill.classList.add(isCorrect ? "review-correct" : "review-wrong");
+          if (state.filterWrongOnly && isCorrect) {
+            pill.style.opacity = "0.28";
+          }
+        } else if (highlightUnanswered && !isAnswered) {
+          pill.classList.add("unanswered-alert");
+        }
+
+        pill.textContent = q.id;
+        if (isFlagged) {
+          const star = document.createElement("span");
+          star.className = "flag-star";
+          star.textContent = "★";
+          pill.appendChild(star);
+        }
+
+        pill.addEventListener("click", () => goToQuestion(q.id));
+        if (!META.revision || q.stage === curStage) paletteEl.appendChild(pill);
+      });
+
+      // Highlight active Stage tab
+      const stageBtns = document.querySelectorAll(".stage-btn");
+      stageBtns.forEach(btn => btn.classList.remove("active"));
+      const stageIdx = curStage;
+      if (stageBtns[stageIdx]) stageBtns[stageIdx].classList.add("active");
+      document.getElementById("stageIndicatorText").textContent = `Stage ${stageIdx + 1} / ${FEED.stages.length}`;
+    }
+
+    /**
+     * Render Reading Passage on Left Column (Single Active Blank Sync + Evidence Highlight)
+     */
+    function renderPassage(q) {
+      const box = document.getElementById("passageContainer");
+      if (!q.passageId) {
+        box.style.display = "none";
+        return;
+      }
+
+      box.style.display = "block";
+      const x = FEED.passage(q.passageId, {
+        blank: (n, no) => {
+          if (n !== q.id) return `<span class="blank-badge inactive-blank">...</span>`;
+          const chosen = state.answers[n];
+          return `<span class="blank-badge" id="activeBlankRef">(${chosen ? `${no} (${chosen})` : `${no} ______`})</span>`;
+        },
+        ev: (ns, s) => ns.includes(q.id) && (state.answers[q.id] || state.submitted) ? `<span class="evidence-highlight" id="activeEvidenceRef">${s}</span>` : s,
+        kw: (ns, s) => ns.includes(q.id) ? `<span class="target-keyword">${s}</span>` : s
+      });
+      document.getElementById("passageTitle").textContent = `📖 ${x.title || 'READING PASSAGE'} (Question ${x.range})`;
+      const html = x.html;
+
+      const contentEl = document.getElementById("passageContent");
+      contentEl.innerHTML = html;
+
+      // Auto-scroll passage to active blank or highlighted evidence
+      setTimeout(() => {
+        const targetEl = document.getElementById("activeEvidenceRef") || document.getElementById("activeBlankRef");
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 60);
+    }
+
+    /**
+     * Render Active Question & 2-Row Option Grid on Right Column
+     */
+    function renderCurrentQuestion() {
+      const q = EXAM_DATA.questions.find(item => item.id === state.currentQ);
+      if (!q) return;
+
+      document.getElementById("qNumberLabel").textContent = `Question ${q.id}`;
+      document.getElementById("qSectionLabel").textContent = q.section;
+      document.getElementById("qInstruction").textContent = q.instruction;
+
+      // Flag button state
+      const flagBtn = document.getElementById("btnFlagQuestion");
+      const isFlagged = Boolean(state.flagged[q.id]);
+      flagBtn.className = "btn-flag" + (isFlagged ? " flagged" : "");
+      flagBtn.textContent = isFlagged ? "★ Flagged" : "☆ Flag for Review";
+
+      // Question stem with matching blank badge if applicable
+      let stemHtml = q.stem;
+      if (q.blankNum) {
+        const chosen = state.answers[q.blankNum];
+        const badgeText = chosen ? `(${q.blankNum}) ${chosen}` : `(${q.blankNum}) ______`;
+        stemHtml = stemHtml.replace("{{BLANK_REF}}", `<span class="blank-badge">${badgeText}</span>`);
+      }
+      document.getElementById("qStemBox").innerHTML = stemHtml;
+
+      // 2-Row Options Grid (or 4-row vertical stack for long sentence choices)
+      const grid = document.getElementById("optionsGrid");
+      grid.className = Object.values(q.options).some(o => FEED.plain(o).length > 24)
+        ? "options-grid-2row vertical-4row"
+        : "options-grid-2row";
+      grid.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      const userChoice = state.answers[q.id];
+      const showImmediateFeedback = Boolean(userChoice) || state.submitted;
+
+      letters.forEach(letter => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "option-card";
+
+        if (userChoice === letter) {
+          card.classList.add("selected");
+        }
+
+        if (showImmediateFeedback) {
+          if (letter === q.answer) {
+            card.classList.add("correct-ans");
+          } else if (userChoice === letter && userChoice !== q.answer) {
+            card.classList.add("wrong-ans");
+          }
+        }
+
+        card.innerHTML = `
+          <span class="opt-letter">${letter}</span>
+          <span>${q.options[letter]}</span>
+        `;
+
+        card.addEventListener("click", () => selectAnswer(q.id, letter));
+        grid.appendChild(card);
+      });
+
+      // Immediate Key, Evidence & Explanation Box (Visible right after selecting an answer)
+      const expBox = document.getElementById("explanationBox");
+      if (showImmediateFeedback) {
+        const isCorrect = userChoice === q.answer;
+        expBox.style.display = "block";
+        expBox.className = "explanation-box" + (isCorrect ? "" : " wrong-exp");
+        document.getElementById("expTitle").textContent = isCorrect
+          ? `✅ Correct! Key: ${q.answer}`
+          : `❌ Incorrect (${userChoice ? "Your choice: " + userChoice : "Unanswered"}) • Key: ${q.answer}`;
+
+        document.getElementById("expBody").innerHTML = `
+          ${q.evidenceText ? `<div style="margin-bottom:6px;"><strong>🔑 Evidence / Key Clue:</strong> <span class="evidence-highlight">${q.evidenceText}</span></div>` : ''}
+          <div><strong>💡 Explanation:</strong> ${q.explanation}</div>
+        `;
+      } else {
+        expBox.style.display = "none";
+      }
+
+      // Prev / Next button states
+      document.getElementById("btnPrevQ").disabled = state.currentQ === 1;
+      document.getElementById("btnNextQ").disabled = state.currentQ === TOTAL;
+
+      renderPassage(q);
+      renderTilesAndPalette(false);
+      syncPictureToQuestionCard();
+      saveDraft();
+    }
+
+    /**
+     * Smoothly moves the entire Left Picture Frame up when scrolling up
+     * and down when scrolling down so it always stays alongside your work.
+     */
+    function syncPictureToQuestionCard() {
+      const leftPanel = document.getElementById("leftGamePanel");
+      const splitStage = document.querySelector(".split-stage");
+      const rightCol = document.querySelector(".right-column-stack");
+      if (!leftPanel || !splitStage || !rightCol) return;
+
+      if (window.innerWidth <= 640) {
+        leftPanel.style.transform = "translateY(0px)";
+        return;
+      }
+
+      const stageTop = splitStage.getBoundingClientRect().top + window.scrollY;
+      const headerOffset = 68;
+      const scrollDistance = window.scrollY + headerOffset - stageTop;
+      const maxOffset = Math.max(0, rightCol.offsetHeight - leftPanel.offsetHeight);
+      const clampedY = Math.max(0, Math.min(scrollDistance, maxOffset));
+
+      leftPanel.style.transform = `translateY(${Math.round(clampedY)}px)`;
+    }
+
+    function selectAnswer(qId, letter) {
+      if (state.submitted) return;
+      const q = EXAM_DATA.questions.find(item => item.id === qId);
+      state.answers[qId] = letter;
+      if (q && letter === q.answer) {
+        playSfx("select");
+      } else {
+        playSfx("wrong");
+      }
+      renderCurrentQuestion();
+    }
+
+    function goToQuestion(qId) {
+      if (qId < 1 || qId > TOTAL) return;
+      state.currentQ = qId;
+      playSfx("click");
+      renderCurrentQuestion();
+    }
+
+    /**
+     * Submit Flow with Unanswered / Flagged Warning
+     */
+    function handleSubmitRequest() {
+      if (state.submitted) return;
+
+      const unanswered = [];
+      const flaggedList = [];
+      for (let i = 1; i <= TOTAL; i++) {
+        if (!state.answers[i]) unanswered.push(i);
+        if (state.flagged[i]) flaggedList.push(i);
+      }
+
+      if (unanswered.length > 0) {
+        renderTilesAndPalette(true);
+        const previewNums = unanswered.slice(0, 12).join(", ") + (unanswered.length > 12 ? "..." : "");
+        showModal(
+          "⚠️ Incomplete Test — Cannot Submit Yet!",
+          `You still have <strong style="color:#fb7185;">${unanswered.length} unanswered question(s)</strong> (highlighted in red on the question bar):<br><br>
+          <span style="color:#fde047; font-weight:800;">Questions: ${previewNums}</span><br><br>
+          Please complete all questions before submitting, or choose "Submit Anyway" if you wish to finish now.`,
+          [
+            {
+              label: `Jump to Question ${unanswered[0]}`,
+              primary: true,
+              onClick: () => goToQuestion(unanswered[0])
+            },
+            {
+              label: "Submit Anyway",
+              primary: false,
+              onClick: () => finalizeSubmission()
+            }
+          ]
+        );
+        return;
+      }
+
+      const flagMsg = flaggedList.length > 0
+        ? `<br><br>Note: You still have <strong>${flaggedList.length}</strong> flagged question(s): <strong>${flaggedList.join(", ")}</strong>.`
+        : "";
+
+      showModal(
+        "✅ Confirm Test Submission",
+        `You have answered all <strong>${TOTAL} / ${TOTAL}</strong> questions!${flagMsg}<br><br>Are you ready to submit and view your score & highlighted reading evidence?`,
+        [
+          { label: "Review More", primary: false },
+          {
+            label: "Submit Test Now",
+            primary: true,
+            onClick: () => finalizeSubmission()
+          }
+        ]
+      );
+    }
+
+    function finalizeSubmission() {
+      if (!state.submitted) FEED.report(n => state.answers[n] === EXAM_DATA.questions[n - 1].answer);
+      state.submitted = true;
+      playSfx("submit");
+
+      let correctCount = 0;
+      EXAM_DATA.questions.forEach(q => {
+        if (state.answers[q.id] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const scoreTen = ((correctCount / TOTAL) * 10).toFixed(2);
+      document.getElementById("scoreCountText").textContent = `${correctCount} / ${TOTAL}`;
+      document.getElementById("scoreTenText").textContent = `${scoreTen} / 10`;
+      document.getElementById("scoreBanner").style.display = "flex";
+      document.getElementById("btnSubmitTest").style.display = "none";
+
+      renderCurrentQuestion();
+    }
+
+    function resetAllState(returnHome = false) {
+      FEED.begin();
+      state = {
+        started: !returnHome,
+        currentQ: 1,
+        answers: {},
+        flagged: {},
+        submitted: false,
+        soundEnabled: state.soundEnabled,
+        filterWrongOnly: false
+      };
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+
+      document.getElementById("scoreBanner").style.display = "none";
+      document.getElementById("btnSubmitTest").style.display = "inline-flex";
+
+      if (returnHome) {
+        document.getElementById("startScreen").style.display = "flex";
+        document.getElementById("workspaceContainer").style.display = "none";
+        document.getElementById("headerControls").style.display = "none";
+      } else {
+        renderCurrentQuestion();
+      }
+    }
+
+    /**
+     * Event Bindings & Keyboard Support
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll('.feed-name').forEach(e => e.textContent = FEED.name);
+      document.querySelectorAll('.feed-grade').forEach(e => e.textContent = META.grade || '');
+      document.querySelectorAll('.feed-n').forEach(e => e.textContent = TOTAL);
+      drawMasterpieceCanvas();
+      loadDraft();
+
+      const updateSoundBtn = () => {
+        document.getElementById("btnSoundToggle").textContent = state.soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      };
+      updateSoundBtn();
+
+      document.getElementById("btnStartGame").addEventListener("click", () => {
+        state.started = true;
+        if (!state.submitted) FEED.resume();
+        playSfx("submit");
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("workspaceContainer").style.display = "flex";
+        document.getElementById("headerControls").style.display = "flex";
+
+        if (state.submitted) {
+          finalizeSubmission();
+        } else {
+          renderCurrentQuestion();
+        }
+      });
+
+      document.getElementById("btnSoundToggle").addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        updateSoundBtn();
+        if (state.soundEnabled) playSfx("click");
+        saveDraft();
+      });
+
+      document.getElementById("btnHome").addEventListener("click", () => {
+        showModal(
+          "🏠 Return to Home Screen?",
+          "Your current progress is saved automatically. Do you want to return to the start screen?",
+          [
+            { label: "Stay Here", primary: false },
+            {
+              label: "Go to Home",
+              primary: true,
+              onClick: () => {
+                state.started = false;
+                document.getElementById("startScreen").style.display = "flex";
+                document.getElementById("workspaceContainer").style.display = "none";
+                document.getElementById("headerControls").style.display = "none";
+              }
+            }
+          ]
+        );
+      });
+
+      document.getElementById("btnRestart").addEventListener("click", () => {
+        showModal(
+          "🔄 Restart Test from Scratch?",
+          "This will clear all answers, flags, and reset the puzzle tiles. Are you sure?",
+          [
+            { label: "Cancel", primary: false },
+            {
+              label: "Yes, Reset All",
+              primary: true,
+              onClick: () => resetAllState(false)
+            }
+          ]
+        );
+      });
+
+      document.getElementById("btnSubmitTest").addEventListener("click", handleSubmitRequest);
+
+      document.getElementById("btnFlagQuestion").addEventListener("click", () => {
+        const qId = state.currentQ;
+        state.flagged[qId] = !state.flagged[qId];
+        playSfx("click");
+        renderCurrentQuestion();
+      });
+
+      document.getElementById("btnPrevQ").addEventListener("click", () => goToQuestion(state.currentQ - 1));
+      document.getElementById("btnNextQ").addEventListener("click", () => goToQuestion(state.currentQ + 1));
+
+      document.getElementById('stageTabs').innerHTML = FEED.stages.map(s => `<button type="button" class="stage-btn" data-q="${s.qs[0].n}">${META.revision && FEED.stages.length > 1 ? `${s.name} (${s.size})` : `Stage ${s.i + 1}: Q${s.range}`}</button>`).join('');
+      document.querySelectorAll(".stage-btn").forEach(btn => {
+        btn.addEventListener("click", () => goToQuestion(Number(btn.dataset.q)));
+      });
+
+      document.getElementById("btnFilterAll").addEventListener("click", () => {
+        state.filterWrongOnly = false;
+        renderTilesAndPalette();
+      });
+
+      document.getElementById("btnFilterWrong").addEventListener("click", () => {
+        state.filterWrongOnly = true;
+        renderTilesAndPalette();
+      });
+
+      const btnPeek = document.getElementById("btnPeekArt");
+      const overlayEl = document.getElementById("tilesOverlay");
+      btnPeek.addEventListener("mousedown", () => overlayEl.classList.add("peek-mode"));
+      btnPeek.addEventListener("mouseup", () => overlayEl.classList.remove("peek-mode"));
+      btnPeek.addEventListener("mouseleave", () => overlayEl.classList.remove("peek-mode"));
+      btnPeek.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        overlayEl.classList.add("peek-mode");
+      });
+      btnPeek.addEventListener("touchend", () => overlayEl.classList.remove("peek-mode"));
+
+      // Keyboard shortcuts: A/B/C/D or 1/2/3/4 to answer, Left/Right arrows to navigate
+      window.addEventListener("keydown", (e) => {
+        if (!state.started || document.getElementById("customModal").style.display === "flex") return;
+        const key = e.key.toUpperCase();
+        if (["A", "B", "C", "D"].includes(key)) {
+          selectAnswer(state.currentQ, key);
+        } else if (["1", "2", "3", "4"].includes(key)) {
+          const map = { "1": "A", "2": "B", "3": "C", "4": "D" };
+          selectAnswer(state.currentQ, map[key]);
+        } else if (e.key === "ArrowLeft") {
+          goToQuestion(state.currentQ - 1);
+        } else if (e.key === "ArrowRight") {
+          goToQuestion(state.currentQ + 1);
+        }
+      });
+
+      window.addEventListener("scroll", syncPictureToQuestionCard, { passive: true });
+      window.addEventListener("resize", syncPictureToQuestionCard);
+
+      // Warn on page reload/exit if user has answered questions and not yet submitted
+      window.addEventListener("beforeunload", (e) => {
+        if (state.started && !state.submitted && Object.keys(state.answers).length > 0) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
